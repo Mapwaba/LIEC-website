@@ -77,7 +77,7 @@ export default function AProposPage() {
         "Dispositif d’excellence pour la préparation méthodologique, académique et la réussite des entretiens d’admission.",
     },
     {
-      name: "DANOVA Société Civile Immobilière",
+      name: "Société Civile Immobilière",
       category: "Logement",
       icon: "apartment",
       description:
