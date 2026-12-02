@@ -6,6 +6,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SocialLinks from "@/components/SocialLinks";
 
 // Limite le nombre de chiffres (digits) saisis à 14 au maximum
 function limitDigits(val: string, maxDigits = 14) {
@@ -192,6 +193,13 @@ export default function ContactPage() {
                           Bld du 30 Juin, arrêt Sabena/ Réf Centre Elite, C/ Gombe, Bâtiment AIHOM meubles de maison, 6 niveau ; V/ Kinshasa
                         </p>
                       </div>
+                    </div>
+
+                    <div className="sm:col-span-2 pt-1">
+                      <p className="font-label-sm text-on-surface-variant uppercase font-bold mb-2">
+                        Suivez-nous &amp; Échangez avec LIEC
+                      </p>
+                      <SocialLinks variant="light" />
                     </div>
                   </div>
                 </div>

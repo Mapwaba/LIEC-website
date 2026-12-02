@@ -1,6 +1,7 @@
 import { getAssetPath } from "@/lib/assets";
 import React from "react";
 import Link from "next/link";
+import SocialLinks from "@/components/SocialLinks";
 
 export default function Footer() {
   return (
@@ -50,6 +51,7 @@ export default function Footer() {
                   +243 803 615 543 / +33 7 69 86 09 13
                 </a>
               </p>
+              <SocialLinks variant="dark" className="pt-2" />
             </div>
           </div>
 
