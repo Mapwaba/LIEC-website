@@ -92,4 +92,41 @@
     animation: none !important;
     transform: none !important;
   }
+  .liec-card,
+  .liec-card-pending,
+  .liec-card-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Site-Wide Premium Card Motion System */
+.liec-card {
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease;
+  transition-delay: 0ms;
+  will-change: transform, opacity;
+}
+
+.liec-card-pending {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+.liec-card-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: var(--liec-card-delay, 0ms), var(--liec-card-delay, 0ms), 0ms, 0ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liec-card:hover {
+    transform: translate3d(0, -6px, 0) scale(1.012);
+    box-shadow: 0 20px 44px -14px rgba(12, 35, 64, 0.16);
+    transition-delay: 0ms;
+  }
 }

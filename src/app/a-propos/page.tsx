@@ -216,7 +216,7 @@ export default function AProposPage() {
                 {/* Col Droite : Image institutionnelle img_01.jpeg */}
                 <div className="lg:col-span-5 relative mt-space-lg lg:mt-0">
                   <div className="relative mx-auto max-w-md lg:max-w-none">
-                    <div className="relative overflow-hidden rounded-2xl shadow-xl bg-surface-container-lowest h-[450px]">
+                    <div className="liec-card relative overflow-hidden rounded-2xl shadow-xl bg-surface-container-lowest h-[450px]">
                       <img
                         alt="Conseil académique LIEC"
                         className="w-full h-full object-cover object-top"
@@ -547,7 +547,7 @@ export default function AProposPage() {
                 {teamMembers.map((member, idx) => (
                   <div
                     key={idx}
-                    className="group rounded-2xl overflow-hidden bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                    className="liec-card group rounded-2xl overflow-hidden bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
                   >
                     <div>
                       <div className="relative h-72 w-full overflow-hidden">

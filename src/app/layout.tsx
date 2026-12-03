@@ -1,6 +1,7 @@
 import { getAssetPath } from "@/lib/assets";
 import type { Metadata } from "next";
 import { PT_Serif } from "next/font/google";
+import CardMotionObserver from "@/components/CardMotionObserver";
 import "./globals.css";
 
 const ptSerif = PT_Serif({
@@ -42,6 +43,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${ptSerif.className} bg-surface font-body-md text-on-surface antialiased selection:bg-tertiary-fixed selection:text-on-tertiary-fixed font-sans`}
       >
+        <CardMotionObserver />
         {children}
       </body>
     </html>

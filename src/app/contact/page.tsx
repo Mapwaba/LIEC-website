@@ -147,7 +147,7 @@ export default function ContactPage() {
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 max-w-xl">
-                    <div className="p-4 rounded-2xl bg-surface-container-low flex items-center gap-3">
+                    <div className="liec-card p-4 rounded-2xl bg-surface-container-low flex items-center gap-3">
                       <div className="h-10 w-10 rounded-xl bg-secondary text-surface flex items-center justify-center shrink-0">
                         <span className="material-symbols-outlined notranslate" translate="no">call</span>
                       </div>
@@ -164,7 +164,7 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-surface-container-low flex items-center gap-3">
+                    <div className="liec-card p-4 rounded-2xl bg-surface-container-low flex items-center gap-3">
                       <div className="h-10 w-10 rounded-xl bg-primary-container text-tertiary-fixed flex items-center justify-center shrink-0">
                         <span className="material-symbols-outlined notranslate" translate="no">mail</span>
                       </div>
@@ -181,7 +181,7 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="sm:col-span-2 p-4 rounded-2xl bg-surface-container-low flex items-start gap-3">
+                    <div className="liec-card sm:col-span-2 p-4 rounded-2xl bg-surface-container-low flex items-start gap-3">
                       <div className="h-10 w-10 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center shrink-0 mt-0.5">
                         <span className="material-symbols-outlined notranslate" translate="no">location_on</span>
                       </div>

@@ -57,7 +57,7 @@ export default function FeaturesSection() {
           {features.map((feat, idx) => (
             <div
               key={idx}
-              className={`group flex flex-col justify-between p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative ${
+              className={`liec-card group flex flex-col justify-between p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm relative ${
                 feat.highlight ? "overflow-hidden" : ""
               }`}
             >

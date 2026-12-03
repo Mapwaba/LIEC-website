@@ -8,7 +8,7 @@ export default function InternationalAnnouncementSection() {
       className="w-full py-16 lg:py-24 bg-surface"
     >
       <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
-        <div className="relative overflow-hidden rounded-[28px] bg-primary-container text-surface border border-tertiary-fixed/25 shadow-[0_24px_60px_rgba(12,35,64,0.16)]">
+        <div className="liec-card relative overflow-hidden rounded-[28px] bg-primary-container text-surface border border-tertiary-fixed/25 shadow-[0_24px_60px_rgba(12,35,64,0.16)]">
           {/* Subtle top gold hairline accent */}
           <div aria-hidden="true" className="h-1 w-full bg-gradient-to-r from-secondary via-tertiary-fixed to-secondary" />
 

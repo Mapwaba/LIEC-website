@@ -65,7 +65,7 @@ export default function TestimonialsSection() {
           {testimonials.map((t, idx) => (
             <div
               key={idx}
-              className="flex flex-col justify-between p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow duration-200"
+              className="liec-card flex flex-col justify-between p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm"
             >
               <div>
                 <div className="flex items-center gap-space-sm mb-space-md">
