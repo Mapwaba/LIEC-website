@@ -1,35 +1,206 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { GALLERY_PHOTOS, GALLERY_VIDEOS } from "@/lib/galleryMedia";
 import { getAssetPath } from "@/lib/assets";
 
+function pad2(n: number) {
+  return String(n).padStart(2, "0");
+}
+
 export default function GallerySection() {
   const [activeCategory, setActiveCategory] = useState<"photos" | "videos">("photos");
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  // Refs for 60fps zero-rerender spatial grid animation
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const trackRow1Ref = useRef<HTMLDivElement | null>(null);
+  const trackRow2Ref = useRef<HTMLDivElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  const animState = useRef({
+    offset1: 0,
+    offset2: 0,
+    velX: 0,
+    isDragging: false,
+    dragStartX: 0,
+    dragLastX: 0,
+    dragMoved: 0,
+    hovering: false,
+    pointerRatioX: 0,
+    pointerRatioY: 0,
+  });
+
+  // Touch swipe state for lightbox
+  const lightboxTouchStartX = useRef<number | null>(null);
+
+  // Respect prefers-reduced-motion
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  // Split 10 photos into 2 balanced cinematic rows (5 + 5), duplicated for seamless infinite loop
+  const row1Photos = GALLERY_PHOTOS.slice(0, 5);
+  const row2Photos = GALLERY_PHOTOS.slice(5, 10);
+
+  // Continuous GPU-accelerated infinite drift + drag inertia (zero React re-renders per frame)
+  useEffect(() => {
+    if (activeCategory !== "photos" || GALLERY_PHOTOS.length === 0) return;
+
+    let rafId = 0;
+    const tick = () => {
+      const s = animState.current;
+      const r1 = trackRow1Ref.current;
+      const r2 = trackRow2Ref.current;
+
+      if (r1 && r2) {
+        const half1 = r1.scrollWidth / 2;
+        const half2 = r2.scrollWidth / 2;
+
+        if (!s.isDragging) {
+          // Smooth inertia decay
+          s.velX *= 0.93;
+          if (Math.abs(s.velX) < 0.02) s.velX = 0;
+
+          // Gentle ambient drift unless reduced-motion or lightbox open
+          const drift = reducedMotion || lightboxIndex !== null ? 0 : s.hovering ? 0.18 : 0.45;
+          s.offset1 -= drift - s.velX;
+          s.offset2 += drift * 0.85 + s.velX * 0.85;
+        }
+
+        // Seamless infinite wrap
+        if (half1 > 0) {
+          if (s.offset1 <= -half1) s.offset1 += half1;
+          if (s.offset1 > 0) s.offset1 -= half1;
+        }
+        if (half2 > 0) {
+          if (s.offset2 <= -half2) s.offset2 += half2;
+          if (s.offset2 > 0) s.offset2 -= half2;
+        }
+
+        const parallaxX = reducedMotion ? 0 : s.pointerRatioX * 14;
+        const parallaxY = reducedMotion ? 0 : s.pointerRatioY * 8;
+
+        r1.style.transform = `translate3d(${(s.offset1 + parallaxX).toFixed(2)}px, ${parallaxY.toFixed(2)}px, 0)`;
+        r2.style.transform = `translate3d(${(s.offset2 - parallaxX * 0.8).toFixed(2)}px, ${(-parallaxY * 0.8).toFixed(2)}px, 0)`;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [activeCategory, reducedMotion, lightboxIndex]);
+
+  // Pointer drag & parallax handlers on stage
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    const s = animState.current;
+    s.isDragging = true;
+    s.dragStartX = e.clientX;
+    s.dragLastX = e.clientX;
+    s.dragMoved = 0;
+    s.velX = 0;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const s = animState.current;
+    const rect = stageRef.current?.getBoundingClientRect();
+    if (rect && rect.width > 0 && rect.height > 0) {
+      s.pointerRatioX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      s.pointerRatioY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    }
+    if (!s.isDragging) return;
+    const dx = e.clientX - s.dragLastX;
+    s.dragLastX = e.clientX;
+    s.dragMoved += Math.abs(dx);
+    s.offset1 += dx;
+    s.offset2 += dx * 0.85;
+    s.velX = dx * 0.65;
+  };
+
+  const handlePointerUp = () => {
+    animState.current.isDragging = false;
+  };
+
+  // Lightbox navigation
+  const openLightbox = useCallback((photoIndex: number) => {
+    if (animState.current.dragMoved > 8) return;
+    setLightboxIndex(photoIndex);
+  }, []);
+
+  const closeLightbox = useCallback(() => {
+    setLightboxIndex(null);
+  }, []);
+
+  const goPrev = useCallback(() => {
+    setLightboxIndex((prev) =>
+      prev === null ? null : (prev - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length
+    );
+  }, []);
+
+  const goNext = useCallback(() => {
+    setLightboxIndex((prev) =>
+      prev === null ? null : (prev + 1) % GALLERY_PHOTOS.length
+    );
+  }, []);
+
+  // Keyboard navigation & focus management for lightbox
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    closeBtnRef.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") goPrev();
+      else if (e.key === "ArrowRight") goNext();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [lightboxIndex, closeLightbox, goPrev, goNext]);
+
+  const activePhoto = lightboxIndex !== null ? GALLERY_PHOTOS[lightboxIndex] : null;
 
   return (
     <section
       id="galerie"
       aria-labelledby="galerie-liec-heading"
-      className="w-full py-space-xl lg:py-24 bg-surface scroll-mt-32"
+      className="w-full py-20 lg:py-28 bg-[#060e1c] text-surface scroll-mt-32 overflow-hidden relative"
     >
+      {/* Subtle architectural top hairline */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-tertiary-fixed/35 to-transparent"
+      />
+
       <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+        {/* Editorial Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-16">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 text-secondary font-label-md text-label-md uppercase tracking-wider font-bold mb-space-sm">
-              <span className="material-symbols-outlined text-base" aria-hidden="true">
-                photo_library
+            <div className="inline-flex items-center gap-3 mb-4">
+              <span aria-hidden="true" className="h-px w-8 bg-tertiary-fixed/70" />
+              <span className="font-label-md text-[11px] uppercase tracking-[0.22em] text-tertiary-fixed font-semibold">
+                Archives visuelles
               </span>
-              Médiathèque officielle
-            </span>
+            </div>
             <h2
               id="galerie-liec-heading"
-              className="font-headline-lg text-headline-md sm:text-headline-lg text-primary-container font-extrabold tracking-tight"
+              className="font-headline-lg text-3xl sm:text-4xl lg:text-[42px] text-surface font-bold tracking-tight leading-tight"
             >
               GALERIE LIEC
             </h2>
-            <p className="mt-space-sm font-body-lg text-body-md sm:text-body-lg text-on-surface-variant leading-relaxed">
+            <p className="mt-4 font-body-lg text-base sm:text-lg text-surface/75 leading-relaxed">
               « Découvrez en images les activités, les événements et les moments forts de LIEC. »
             </p>
           </div>
@@ -38,189 +209,296 @@ export default function GallerySection() {
           <div
             role="tablist"
             aria-label="Catégories de la Galerie LIEC"
-            className="inline-flex p-1.5 rounded-full bg-surface-container border border-primary-container/10 self-start md:self-auto"
+            className="inline-flex p-1 rounded-full bg-white/5 border border-white/10 self-start md:self-auto"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeCategory === "photos"}
               onClick={() => setActiveCategory("photos")}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all ${
+              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wider transition-all ${
                 activeCategory === "photos"
-                  ? "bg-primary-container text-surface shadow-sm"
-                  : "text-primary-container/75 hover:text-primary-container"
+                  ? "bg-tertiary-fixed text-primary-container shadow-sm"
+                  : "text-surface/70 hover:text-surface"
               }`}
             >
-              <span className="material-symbols-outlined text-lg" aria-hidden="true">
-                image
-              </span>
-              NOS PHOTOS
+              NOS PHOTOS ({pad2(GALLERY_PHOTOS.length)})
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={activeCategory === "videos"}
               onClick={() => setActiveCategory("videos")}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all ${
+              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wider transition-all ${
                 activeCategory === "videos"
-                  ? "bg-primary-container text-surface shadow-sm"
-                  : "text-primary-container/75 hover:text-primary-container"
+                  ? "bg-tertiary-fixed text-primary-container shadow-sm"
+                  : "text-surface/70 hover:text-surface"
               }`}
             >
-              <span className="material-symbols-outlined text-lg" aria-hidden="true">
-                videocam
-              </span>
               NOS VIDÉOS
             </button>
           </div>
         </div>
-
-        {/* NOS PHOTOS */}
-        {activeCategory === "photos" && (
-          <div role="tabpanel" aria-label="Nos photos">
-            {GALLERY_PHOTOS.length > 0 ? (
-              <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
-                {GALLERY_PHOTOS.map((photo) => (
-                  <figure
-                    key={photo.id}
-                    className="break-inside-avoid overflow-hidden rounded-2xl bg-white border border-primary-container/10 shadow-sm"
-                  >
-                    <div className="w-full bg-surface-container-low">
-                      <img
-                        src={getAssetPath(photo.src)}
-                        alt={photo.alt}
-                        loading="lazy"
-                        className="w-full h-auto block"
-                      />
-                    </div>
-                    {(photo.caption || photo.date) && (
-                      <figcaption className="p-4">
-                        {photo.caption && (
-                          <p className="font-body-md text-body-md text-primary-container font-semibold">
-                            {photo.caption}
-                          </p>
-                        )}
-                        {photo.date && (
-                          <p className="mt-1 font-body-sm text-body-sm text-on-surface-variant">
-                            {photo.date}
-                          </p>
-                        )}
-                      </figcaption>
-                    )}
-                  </figure>
-                ))}
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
-                {[
-                  {
-                    title: "Séances d’orientation & ateliers",
-                    subtitle: "Photos authentiques LIEC bientôt disponibles",
-                  },
-                  {
-                    title: "Rencontres avec les étudiants & familles",
-                    subtitle: "Photos authentiques LIEC bientôt disponibles",
-                  },
-                  {
-                    title: "Événements & moments forts LIEC",
-                    subtitle: "Photos authentiques LIEC bientôt disponibles",
-                  },
-                ].map((placeholder, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-2xl border-2 border-dashed border-primary-container/20 bg-white/80 p-8 flex flex-col items-center justify-center text-center min-h-[240px]"
-                  >
-                    <div className="w-12 h-12 rounded-2xl bg-primary-container/5 text-secondary flex items-center justify-center mb-4">
-                      <span className="material-symbols-outlined text-2xl" aria-hidden="true">
-                        add_a_photo
-                      </span>
-                    </div>
-                    <h3 className="font-title-md text-base font-bold text-primary-container">
-                      {placeholder.title}
-                    </h3>
-                    <p className="mt-2 font-body-sm text-body-sm text-on-surface-variant">
-                      {placeholder.subtitle}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* NOS VIDÉOS */}
-        {activeCategory === "videos" && (
-          <div role="tabpanel" aria-label="Nos vidéos">
-            {GALLERY_VIDEOS.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
-                {GALLERY_VIDEOS.map((video) => (
-                  <article
-                    key={video.id}
-                    className="overflow-hidden rounded-2xl bg-white border border-primary-container/10 shadow-sm"
-                  >
-                    <div className="aspect-video w-full bg-primary-container">
-                      {video.type === "upload" ? (
-                        <video
-                          controls
-                          preload="metadata"
-                          className="w-full h-full object-cover"
-                          src={getAssetPath(video.src)}
-                        />
-                      ) : (
-                        <iframe
-                          src={video.src}
-                          title={video.title}
-                          className="w-full h-full"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                        />
-                      )}
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-title-md text-base font-bold text-primary-container">
-                        {video.title}
-                      </h3>
-                      <p className="mt-1 font-body-sm text-body-sm text-on-surface-variant">
-                        {video.description}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
-                {[
-                  {
-                    title: "Présentation des programmes & accompagnement",
-                    subtitle: "Vidéos officielles LIEC bientôt disponibles",
-                  },
-                  {
-                    title: "Retours d’expérience & événements LIEC",
-                    subtitle: "Vidéos officielles LIEC bientôt disponibles",
-                  },
-                ].map((placeholder, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-2xl border-2 border-dashed border-primary-container/20 bg-white/80 p-10 flex flex-col items-center justify-center text-center min-h-[240px]"
-                  >
-                    <div className="w-12 h-12 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center mb-4">
-                      <span className="material-symbols-outlined text-2xl" aria-hidden="true">
-                        smart_display
-                      </span>
-                    </div>
-                    <h3 className="font-title-md text-base font-bold text-primary-container">
-                      {placeholder.title}
-                    </h3>
-                    <p className="mt-2 font-body-sm text-body-sm text-on-surface-variant">
-                      {placeholder.subtitle}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
       </div>
+
+      {/* NOS PHOTOS — Immersive Spatial Infinite Grid */}
+      {activeCategory === "photos" && (
+        <div role="tabpanel" aria-label="Nos photos">
+          <div
+            ref={stageRef}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onPointerEnter={() => {
+              animState.current.hovering = true;
+            }}
+            onPointerLeave={() => {
+              animState.current.hovering = false;
+              animState.current.isDragging = false;
+              animState.current.pointerRatioX = 0;
+              animState.current.pointerRatioY = 0;
+            }}
+            className="relative w-full select-none cursor-grab active:cursor-grabbing py-4 space-y-6 lg:space-y-8 overflow-hidden"
+            style={{ touchAction: "pan-y" }}
+          >
+            {/* Subtle edge vignette */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#060e1c] to-transparent z-10"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#060e1c] to-transparent z-10"
+            />
+
+            {/* Row 1 */}
+            <div
+              ref={trackRow1Ref}
+              className="flex items-center gap-5 sm:gap-7 will-change-transform w-max"
+            >
+              {[...row1Photos, ...row1Photos].map((photo, idx) => {
+                const realIdx = idx % row1Photos.length;
+                return (
+                  <button
+                    key={`r1-${photo.id}-${idx}`}
+                    type="button"
+                    onClick={() => openLightbox(realIdx)}
+                    aria-label={`Ouvrir ${photo.alt} en plein écran`}
+                    className="group relative shrink-0 w-[260px] sm:w-[340px] lg:w-[400px] bg-[#0b172a] overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-tertiary-fixed transition-opacity duration-300 hover:opacity-100"
+                  >
+                    <img
+                      src={getAssetPath(photo.src)}
+                      alt={photo.alt}
+                      loading="lazy"
+                      draggable={false}
+                      className="w-full h-auto max-h-[300px] sm:max-h-[360px] object-contain mx-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    />
+                    <span className="absolute bottom-3 right-3 px-2.5 py-1 bg-[#060e1c]/80 text-tertiary-fixed text-[11px] font-mono tracking-widest opacity-80 group-hover:opacity-100 transition-opacity">
+                      {pad2(realIdx + 1)} / {pad2(GALLERY_PHOTOS.length)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Row 2 (opposite direction for spatial depth) */}
+            <div
+              ref={trackRow2Ref}
+              className="flex items-center gap-5 sm:gap-7 will-change-transform w-max"
+            >
+              {[...row2Photos, ...row2Photos].map((photo, idx) => {
+                const realIdx = 5 + (idx % row2Photos.length);
+                return (
+                  <button
+                    key={`r2-${photo.id}-${idx}`}
+                    type="button"
+                    onClick={() => openLightbox(realIdx)}
+                    aria-label={`Ouvrir ${photo.alt} en plein écran`}
+                    className="group relative shrink-0 w-[260px] sm:w-[340px] lg:w-[400px] bg-[#0b172a] overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-tertiary-fixed transition-opacity duration-300 hover:opacity-100"
+                  >
+                    <img
+                      src={getAssetPath(photo.src)}
+                      alt={photo.alt}
+                      loading="lazy"
+                      draggable={false}
+                      className="w-full h-auto max-h-[300px] sm:max-h-[360px] object-contain mx-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    />
+                    <span className="absolute bottom-3 right-3 px-2.5 py-1 bg-[#060e1c]/80 text-tertiary-fixed text-[11px] font-mono tracking-widest opacity-80 group-hover:opacity-100 transition-opacity">
+                      {pad2(realIdx + 1)} / {pad2(GALLERY_PHOTOS.length)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-surface/55">
+            <span>Glissez pour explorer la galerie • Cliquez sur une photographie pour l’ouvrir en plein écran</span>
+            <span className="font-mono tracking-widest text-tertiary-fixed/80">
+              {pad2(GALLERY_PHOTOS.length)} PHOTOGRAPHIES AUTHENTIQUES
+            </span>
+          </div>
+        </div>
+      )}
+
+      {/* NOS VIDÉOS (Separate tab, preserved for later phase) */}
+      {activeCategory === "videos" && (
+        <div role="tabpanel" aria-label="Nos vidéos" className="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
+          {GALLERY_VIDEOS.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {GALLERY_VIDEOS.map((video) => (
+                <article key={video.id} className="overflow-hidden bg-[#0b172a] border border-white/10">
+                  <div className="aspect-video w-full bg-black">
+                    {video.type === "upload" ? (
+                      <video controls preload="metadata" className="w-full h-full object-contain" src={getAssetPath(video.src)} />
+                    ) : (
+                      <iframe src={video.src} title={video.title} className="w-full h-full" allowFullScreen />
+                    )}
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-base font-bold text-surface">{video.title}</h3>
+                    <p className="mt-1 text-sm text-surface/70">{video.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {[
+                {
+                  title: "Présentation des programmes & accompagnement",
+                  subtitle: "Vidéos officielles LIEC bientôt disponibles",
+                },
+                {
+                  title: "Retours d’expérience & événements LIEC",
+                  subtitle: "Vidéos officielles LIEC bientôt disponibles",
+                },
+              ].map((placeholder, idx) => (
+                <div
+                  key={idx}
+                  className="border border-dashed border-white/15 bg-white/[0.03] p-10 flex flex-col items-center justify-center text-center min-h-[240px]"
+                >
+                  <div className="w-12 h-12 rounded-full bg-tertiary-fixed/10 text-tertiary-fixed flex items-center justify-center mb-4">
+                    <span className="material-symbols-outlined text-2xl" aria-hidden="true">
+                      smart_display
+                    </span>
+                  </div>
+                  <h3 className="text-base font-bold text-surface">{placeholder.title}</h3>
+                  <p className="mt-2 text-sm text-surface/65">{placeholder.subtitle}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* FULL-SCREEN IMMERSIVE IMAGE VIEWER / LIGHTBOX */}
+      {activePhoto && lightboxIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Visionneuse — ${activePhoto.alt}`}
+          className="fixed inset-0 z-[100] bg-[#040914]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeLightbox();
+          }}
+          onTouchStart={(e) => {
+            lightboxTouchStartX.current = e.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            if (lightboxTouchStartX.current === null) return;
+            const endX = e.changedTouches[0]?.clientX ?? lightboxTouchStartX.current;
+            const delta = endX - lightboxTouchStartX.current;
+            lightboxTouchStartX.current = null;
+            if (delta > 45) goPrev();
+            else if (delta < -45) goNext();
+          }}
+        >
+          {/* Top Bar: Counter + Close */}
+          <div className="flex items-center justify-between w-full max-w-6xl mx-auto">
+            <span
+              data-testid="lightbox-counter"
+              className="font-mono text-xs sm:text-sm tracking-[0.2em] text-tertiary-fixed font-semibold"
+            >
+              {pad2(lightboxIndex + 1)} / {pad2(GALLERY_PHOTOS.length)}
+            </span>
+
+            <button
+              ref={closeBtnRef}
+              type="button"
+              onClick={closeLightbox}
+              aria-label="Fermer la visionneuse"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-surface text-xs font-bold tracking-wider transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-tertiary-fixed"
+            >
+              <span>FERMER</span>
+              <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                close
+              </span>
+            </button>
+          </div>
+
+          {/* Main Image Area */}
+          <div className="relative flex-1 flex items-center justify-center my-4 min-h-0">
+            {/* Previous Button (Desktop side) */}
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Photographie précédente"
+              className="hidden sm:inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/10 hover:bg-tertiary-fixed hover:text-primary-container text-surface transition-all absolute left-0 lg:left-4 z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-tertiary-fixed"
+            >
+              <span className="material-symbols-outlined text-2xl" aria-hidden="true">
+                chevron_left
+              </span>
+            </button>
+
+            <img
+              key={activePhoto.id}
+              src={getAssetPath(activePhoto.src)}
+              alt={activePhoto.alt}
+              className="max-h-[74vh] sm:max-h-[80vh] max-w-full sm:max-w-[82vw] w-auto h-auto object-contain select-none"
+            />
+
+            {/* Next Button (Desktop side) */}
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Photographie suivante"
+              className="hidden sm:inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/10 hover:bg-tertiary-fixed hover:text-primary-container text-surface transition-all absolute right-0 lg:right-4 z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-tertiary-fixed"
+            >
+              <span className="material-symbols-outlined text-2xl" aria-hidden="true">
+                chevron_right
+              </span>
+            </button>
+          </div>
+
+          {/* Mobile Controls Bar (unobstructive, below image) */}
+          <div className="flex sm:hidden items-center justify-center gap-6 pb-2">
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Photographie précédente"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/10 active:bg-tertiary-fixed active:text-primary-container text-surface text-xs font-bold tracking-wider"
+            >
+              <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                chevron_left
+              </span>
+              Précédente
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Photographie suivante"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/10 active:bg-tertiary-fixed active:text-primary-container text-surface text-xs font-bold tracking-wider"
+            >
+              Suivante
+              <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                chevron_right
+              </span>
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
