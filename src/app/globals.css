@@ -2,15 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-plus-jakarta-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-}
-
 @layer base {
   html,
   body {
     margin: 0;
     padding: 0;
+    font-family: var(--font-raleway), system-ui, -apple-system, sans-serif;
   }
   body {
     overscroll-behavior: none;
