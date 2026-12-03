@@ -16,9 +16,11 @@ export default function Header() {
     { label: "À propos", href: "/a-propos" },
     { label: "Nos services", href: "/nos-services" },
     { label: "Contact", href: "/contact" },
+    { label: "Galerie LIEC", href: "/#galerie" },
   ];
 
   const isActive = (href: string) => {
+    if (href.startsWith("/#")) return false;
     if (!pathname) return href === "/";
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
@@ -32,7 +34,7 @@ export default function Header() {
           <span className="text-tertiary-fixed font-bold">
             🎓 Inscriptions ouvertes :
           </span>
-          Programme LIEC & France PREPA | Accompagnement rentrée universitaire 2027-2028
+          Programme LIEC &amp; France PREPA | Accompagnement rentrée universitaire 2027-2028
         </span>
       </div>
 
@@ -50,7 +52,7 @@ export default function Header() {
         </div>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden xl:flex items-center gap-space-md">
+        <nav className="hidden xl:flex items-center gap-3 2xl:gap-space-md" aria-label="Navigation principale">
           {navItems.map((item) => {
             const active = isActive(item.href);
             return (
@@ -59,8 +61,8 @@ export default function Header() {
                 aria-current={active ? "page" : undefined}
                 className={
                   active
-                    ? "transition-colors text-primary font-bold bg-surface-container-high px-space-md py-space-xs rounded-lg font-label-lg text-label-lg"
-                    : "text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg px-space-sm py-space-xs"
+                    ? "whitespace-nowrap transition-colors text-primary font-bold bg-surface-container-high px-3.5 py-space-xs rounded-lg font-label-lg text-label-lg"
+                    : "whitespace-nowrap text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg px-2.5 py-space-xs"
                 }
                 href={item.href}
               >
@@ -73,7 +75,7 @@ export default function Header() {
         {/* Action Buttons */}
         <div className="flex items-center gap-space-sm">
           <Link
-            className="inline-flex items-center justify-center px-space-lg py-space-sm rounded-lg bg-tertiary-fixed text-primary font-label-lg text-label-lg font-bold shadow-[0_2px_8px_rgba(21,58,112,0.12)] hover:bg-tertiary-fixed-dim hover:text-primary transition-all"
+            className="whitespace-nowrap inline-flex items-center justify-center px-space-lg py-space-sm rounded-lg bg-tertiary-fixed text-primary font-label-lg text-label-lg font-bold shadow-[0_2px_8px_rgba(21,58,112,0.12)] hover:bg-tertiary-fixed-dim hover:text-primary transition-all"
             href="/demarrer-mon-projet"
           >
             Démarrer mon projet

@@ -107,7 +107,7 @@ export default function NosServicesPage() {
                 {/* Image Hero à droite */}
                 <div className="lg:col-span-5 relative mt-space-lg lg:mt-0">
                   <div className="relative mx-auto max-w-md lg:max-w-none">
-                    <div className="relative overflow-hidden rounded-2xl shadow-xl bg-surface-container-lowest h-[440px]">
+                    <div className="liec-card relative overflow-hidden rounded-2xl shadow-xl bg-surface-container-lowest h-[440px]">
                       <img
                         alt="Séance de conseil et d'accompagnement étudiant LIEC"
                         className="w-full h-full object-cover object-center"

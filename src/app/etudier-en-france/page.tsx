@@ -110,7 +110,7 @@ export default function EtudierEnFrancePage() {
                 {/* Image Hero à droite */}
                 <div className="lg:col-span-5 relative mt-space-lg lg:mt-0">
                   <div className="relative mx-auto max-w-md lg:max-w-none">
-                    <div className="relative overflow-hidden rounded-2xl shadow-xl bg-surface-container-lowest h-[450px]">
+                    <div className="liec-card relative overflow-hidden rounded-2xl shadow-xl bg-surface-container-lowest h-[450px]">
                       <img
                         alt="Étudiants africains sur un campus universitaire en France"
                         className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
@@ -183,7 +183,7 @@ export default function EtudierEnFrancePage() {
                 {institutions.map((item, idx) => (
                   <div
                     key={idx}
-                    className="group flex flex-col justify-between p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                    className="liec-card group flex flex-col justify-between p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                   >
                     <div>
                       <div className="h-12 w-12 rounded-xl bg-surface-container flex items-center justify-center text-secondary mb-space-md group-hover:bg-secondary group-hover:text-surface transition-colors duration-300">
@@ -256,7 +256,7 @@ export default function EtudierEnFrancePage() {
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                    <div className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
+                    <div className="liec-card p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
                       <div className="flex items-center gap-2 text-primary font-label-lg font-bold mb-2">
                         <span className="material-symbols-outlined notranslate text-secondary" translate="no">savings</span>
                         <span>Garantie Financière &amp; AVI</span>
@@ -266,7 +266,7 @@ export default function EtudierEnFrancePage() {
                       </p>
                     </div>
 
-                    <div className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
+                    <div className="liec-card p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
                       <div className="flex items-center gap-2 text-primary font-label-lg font-bold mb-2">
                         <span className="material-symbols-outlined notranslate text-secondary" translate="no">apartment</span>
                         <span>Logement &amp; Caution Visale</span>
@@ -276,7 +276,7 @@ export default function EtudierEnFrancePage() {
                       </p>
                     </div>
 
-                    <div className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
+                    <div className="liec-card p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
                       <div className="flex items-center gap-2 text-primary font-label-lg font-bold mb-2">
                         <span className="material-symbols-outlined notranslate text-secondary" translate="no">health_and_safety</span>
                         <span>Sécurité Sociale &amp; CVEC</span>
@@ -286,7 +286,7 @@ export default function EtudierEnFrancePage() {
                       </p>
                     </div>
 
-                    <div className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
+                    <div className="liec-card p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
                       <div className="flex items-center gap-2 text-primary font-label-lg font-bold mb-2">
                         <span className="material-symbols-outlined notranslate text-secondary" translate="no">badge</span>
                         <span>Validation VLS-TS (OFII)</span>
