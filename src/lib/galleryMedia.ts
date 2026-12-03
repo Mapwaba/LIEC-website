@@ -9,7 +9,8 @@ export interface GalleryPhotoItem {
 export interface GalleryVideoItem {
   id: string;
   title: string;
-  description: string;
+  description?: string;
+  duration?: string;
   /** Direct MP4/WebM path (e.g. "/gallery/videos/clip.mp4") OR embed URL (YouTube/Vimeo) */
   src: string;
   type: "upload" | "embed";
@@ -74,4 +75,26 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
 ];
 
-export const GALLERY_VIDEOS: GalleryVideoItem[] = [];
+export const GALLERY_VIDEOS: GalleryVideoItem[] = [
+  {
+    id: "liec-video-01",
+    title: "Vidéo LIEC 01",
+    duration: "00:04",
+    src: encodeURI("/gallery/videos/LIEC Départ étudiant Manasse.mp4"),
+    type: "upload",
+  },
+  {
+    id: "liec-video-02",
+    title: "Vidéo LIEC 02",
+    duration: "00:16",
+    src: encodeURI("/gallery/videos/LIEC Départ étudiante moment fort de séparation Therese.mp4"),
+    type: "upload",
+  },
+  {
+    id: "liec-video-03",
+    title: "Vidéo LIEC 03",
+    duration: "00:12",
+    src: encodeURI("/gallery/videos/LIEC Accueil étudiante Ruth.mp4"),
+    type: "upload",
+  },
+];

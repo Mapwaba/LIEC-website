@@ -11,6 +11,7 @@ function pad2(n: number) {
 export default function GallerySection() {
   const [activeCategory, setActiveCategory] = useState<"photos" | "videos">("photos");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   // Refs for 60fps zero-rerender spatial grid animation
@@ -171,6 +172,36 @@ export default function GallerySection() {
   }, [lightboxIndex, closeLightbox, goPrev, goNext]);
 
   const activePhoto = lightboxIndex !== null ? GALLERY_PHOTOS[lightboxIndex] : null;
+  const activeVideo = activeVideoIndex !== null ? GALLERY_VIDEOS[activeVideoIndex] : null;
+
+  const goPrevVideo = useCallback(() => {
+    setActiveVideoIndex((prev) =>
+      prev === null ? null : (prev - 1 + GALLERY_VIDEOS.length) % GALLERY_VIDEOS.length
+    );
+  }, []);
+
+  const goNextVideo = useCallback(() => {
+    setActiveVideoIndex((prev) =>
+      prev === null ? null : (prev + 1) % GALLERY_VIDEOS.length
+    );
+  }, []);
+
+  // Keyboard navigation for full-screen video player modal
+  useEffect(() => {
+    if (activeVideoIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveVideoIndex(null);
+      else if (e.key === "ArrowLeft") goPrevVideo();
+      else if (e.key === "ArrowRight") goNextVideo();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeVideoIndex, goPrevVideo, goNextVideo]);
 
   return (
     <section
@@ -235,7 +266,7 @@ export default function GallerySection() {
                   : "text-surface/70 hover:text-surface"
               }`}
             >
-              NOS VIDÉOS
+              NOS VIDÉOS ({pad2(GALLERY_VIDEOS.length)})
             </button>
           </div>
         </div>
@@ -342,27 +373,72 @@ export default function GallerySection() {
         </div>
       )}
 
-      {/* NOS VIDÉOS (Separate tab, preserved for later phase) */}
+      {/* NOS VIDÉOS — Wandergates-Inspired Cinematic Video Portfolio */}
       {activeCategory === "videos" && (
         <div role="tabpanel" aria-label="Nos vidéos" className="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
           {GALLERY_VIDEOS.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {GALLERY_VIDEOS.map((video) => (
-                <article key={video.id} className="overflow-hidden bg-[#0b172a] border border-white/10">
-                  <div className="aspect-video w-full bg-black">
-                    {video.type === "upload" ? (
-                      <video controls preload="metadata" className="w-full h-full object-contain" src={getAssetPath(video.src)} />
-                    ) : (
-                      <iframe src={video.src} title={video.title} className="w-full h-full" allowFullScreen />
-                    )}
-                  </div>
-                  <div className="p-5">
-                    <h3 className="text-base font-bold text-surface">{video.title}</h3>
-                    <p className="mt-1 text-sm text-surface/70">{video.description}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                {GALLERY_VIDEOS.map((video, idx) => (
+                  <button
+                    key={video.id}
+                    type="button"
+                    onClick={() => setActiveVideoIndex(idx)}
+                    aria-label={`Lire ${video.title} en plein écran`}
+                    className="group relative flex flex-col text-left bg-[#0b172a] border border-white/10 hover:border-tertiary-fixed/50 overflow-hidden transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-tertiary-fixed"
+                  >
+                    <div className="relative w-full aspect-[4/5] bg-[#040914] flex items-center justify-center overflow-hidden">
+                      <video
+                        src={`${getAssetPath(video.src)}#t=0.5`}
+                        preload="metadata"
+                        muted
+                        playsInline
+                        loop
+                        onMouseEnter={(e) => {
+                          if (!reducedMotion) e.currentTarget.play().catch(() => {});
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.pause();
+                        }}
+                        className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
+                      {/* Centered Play Overlay */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors"
+                      >
+                        <span className="w-14 h-14 rounded-full bg-[#060e1c]/80 border border-tertiary-fixed/60 text-tertiary-fixed flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                          <span className="material-symbols-outlined text-3xl ml-0.5">play_arrow</span>
+                        </span>
+                      </span>
+                      {/* Top Index & Duration */}
+                      <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#060e1c]/80 text-tertiary-fixed text-[11px] font-mono tracking-widest">
+                        {pad2(idx + 1)} / {pad2(GALLERY_VIDEOS.length)}
+                      </span>
+                      {video.duration && (
+                        <span className="absolute bottom-3 right-3 px-2.5 py-1 bg-[#060e1c]/85 text-surface/90 text-[11px] font-mono tracking-wider">
+                          {video.duration}
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-5 flex items-center justify-between gap-3 border-t border-white/10">
+                      <span className="font-title-md text-sm sm:text-base font-bold text-surface tracking-wide">
+                        {video.title}
+                      </span>
+                      <span className="text-[11px] uppercase tracking-[0.18em] text-tertiary-fixed font-semibold">
+                        Regarder →
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-surface/55">
+                <span>Survolez pour prévisualiser • Cliquez sur une vidéo pour l’ouvrir en plein écran</span>
+                <span className="font-mono tracking-widest text-tertiary-fixed/80">
+                  {pad2(GALLERY_VIDEOS.length)} VIDÉOS AUTHENTIQUES
+                </span>
+              </div>
+            </>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[
@@ -495,6 +571,89 @@ export default function GallerySection() {
               <span className="material-symbols-outlined text-lg" aria-hidden="true">
                 chevron_right
               </span>
+            </button>
+          </div>
+        </div>
+      )}
+      {/* FULL-SCREEN CINEMATIC VIDEO PLAYER MODAL */}
+      {activeVideo && activeVideoIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Lecteur vidéo — ${activeVideo.title}`}
+          className="fixed inset-0 z-[100] bg-[#040914]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActiveVideoIndex(null);
+          }}
+        >
+          <div className="flex items-center justify-between w-full max-w-6xl mx-auto">
+            <span className="font-mono text-xs sm:text-sm tracking-[0.2em] text-tertiary-fixed font-semibold">
+              {pad2(activeVideoIndex + 1)} / {pad2(GALLERY_VIDEOS.length)} — {activeVideo.title}
+            </span>
+            <button
+              type="button"
+              onClick={() => setActiveVideoIndex(null)}
+              aria-label="Fermer le lecteur vidéo"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-surface text-xs font-bold tracking-wider transition-colors"
+            >
+              <span>FERMER</span>
+              <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                close
+              </span>
+            </button>
+          </div>
+
+          <div className="relative flex-1 flex items-center justify-center my-4 min-h-0">
+            <button
+              type="button"
+              onClick={goPrevVideo}
+              aria-label="Vidéo précédente"
+              className="hidden sm:inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/10 hover:bg-tertiary-fixed hover:text-primary-container text-surface transition-all absolute left-0 lg:left-4 z-10"
+            >
+              <span className="material-symbols-outlined text-2xl" aria-hidden="true">
+                chevron_left
+              </span>
+            </button>
+
+            <video
+              key={activeVideo.id}
+              src={getAssetPath(activeVideo.src)}
+              controls
+              autoPlay
+              playsInline
+              className="max-h-[76vh] max-w-full sm:max-w-[82vw] w-auto h-auto object-contain bg-black"
+            />
+
+            <button
+              type="button"
+              onClick={goNextVideo}
+              aria-label="Vidéo suivante"
+              className="hidden sm:inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/10 hover:bg-tertiary-fixed hover:text-primary-container text-surface transition-all absolute right-0 lg:right-4 z-10"
+            >
+              <span className="material-symbols-outlined text-2xl" aria-hidden="true">
+                chevron_right
+              </span>
+            </button>
+          </div>
+
+          <div className="flex sm:hidden items-center justify-center gap-6 pb-2">
+            <button
+              type="button"
+              onClick={goPrevVideo}
+              aria-label="Vidéo précédente"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/10 text-surface text-xs font-bold tracking-wider"
+            >
+              <span className="material-symbols-outlined text-lg" aria-hidden="true">chevron_left</span>
+              Précédente
+            </button>
+            <button
+              type="button"
+              onClick={goNextVideo}
+              aria-label="Vidéo suivante"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/10 text-surface text-xs font-bold tracking-wider"
+            >
+              Suivante
+              <span className="material-symbols-outlined text-lg" aria-hidden="true">chevron_right</span>
             </button>
           </div>
         </div>
