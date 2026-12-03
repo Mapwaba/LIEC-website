@@ -1,13 +1,13 @@
 import { getAssetPath } from "@/lib/assets";
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import { PT_Serif } from "next/font/google";
 import "./globals.css";
 
-const dmSans = DM_Sans({
+const ptSerif = PT_Serif({
   subsets: ["latin", "latin-ext"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
+  weight: ["400", "700"],
   style: ["normal", "italic"],
-  variable: "--font-dm-sans",
+  variable: "--font-pt-serif",
   display: "swap",
 });
 
@@ -28,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={dmSans.variable} suppressHydrationWarning>
+    <html lang="fr" className={ptSerif.variable} suppressHydrationWarning>
       <head>
         <link rel="icon" href={getAssetPath("/logo_LIEC (1).png")} type="image/png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,7 +40,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${dmSans.className} bg-surface font-body-md text-on-surface antialiased selection:bg-tertiary-fixed selection:text-on-tertiary-fixed font-sans`}
+        className={`${ptSerif.className} bg-surface font-body-md text-on-surface antialiased selection:bg-tertiary-fixed selection:text-on-tertiary-fixed font-sans`}
       >
         {children}
       </body>
