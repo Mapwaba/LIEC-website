@@ -1,14 +1,14 @@
 import { getAssetPath } from "@/lib/assets";
 import type { Metadata } from "next";
-import { PT_Serif } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import CardMotionObserver from "@/components/CardMotionObserver";
 import "./globals.css";
 
-const ptSerif = PT_Serif({
+const montserrat = Montserrat({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "700"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
   style: ["normal", "italic"],
-  variable: "--font-pt-serif",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -29,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={ptSerif.variable} suppressHydrationWarning>
+    <html lang="fr" className={montserrat.variable} suppressHydrationWarning>
       <head>
         <link rel="icon" href={getAssetPath("/logo_LIEC (1).png")} type="image/png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,7 +41,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${ptSerif.className} bg-surface font-body-md text-on-surface antialiased selection:bg-tertiary-fixed selection:text-on-tertiary-fixed font-sans`}
+        className={`${montserrat.className} bg-surface font-body-md text-on-surface antialiased selection:bg-tertiary-fixed selection:text-on-tertiary-fixed font-sans`}
       >
         <CardMotionObserver />
         {children}
