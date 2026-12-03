@@ -5,7 +5,7 @@ import "./globals.css";
 
 const raleway = Raleway({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
   variable: "--font-raleway",
   display: "swap",
 });
@@ -39,7 +39,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="bg-surface font-body-md text-on-surface antialiased selection:bg-tertiary-fixed selection:text-on-tertiary-fixed font-sans"
+        className={`${raleway.className} bg-surface font-body-md text-on-surface antialiased selection:bg-tertiary-fixed selection:text-on-tertiary-fixed font-sans`}
       >
         {children}
       </body>
