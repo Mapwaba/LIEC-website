@@ -9,9 +9,9 @@ export default function GallerySection() {
 
   return (
     <section
-      id="galerie-liec"
+      id="galerie"
       aria-labelledby="galerie-liec-heading"
-      className="w-full py-space-xl lg:py-24 bg-surface"
+      className="w-full py-space-xl lg:py-24 bg-surface scroll-mt-32"
     >
       <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
         {/* Section Header */}

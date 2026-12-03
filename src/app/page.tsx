@@ -19,8 +19,8 @@ export default function Home() {
         <div className="flex flex-col w-full">
           <VisaSuccessBanner />
           <HeroSection />
-          <InternationalAnnouncementSection />
           <FeaturesSection />
+          <InternationalAnnouncementSection />
           <TimelineSection />
           <PrepaSection />
           <TestimonialsSection />
