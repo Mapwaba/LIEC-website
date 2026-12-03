@@ -79,30 +79,34 @@ export default function GallerySection() {
         {activeCategory === "photos" && (
           <div role="tabpanel" aria-label="Nos photos">
             {GALLERY_PHOTOS.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+              <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
                 {GALLERY_PHOTOS.map((photo) => (
                   <figure
                     key={photo.id}
-                    className="group overflow-hidden rounded-2xl bg-white border border-primary-container/10 shadow-sm hover:shadow-md transition-all"
+                    className="break-inside-avoid overflow-hidden rounded-2xl bg-white border border-primary-container/10 shadow-sm"
                   >
-                    <div className="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+                    <div className="w-full bg-surface-container-low">
                       <img
                         src={getAssetPath(photo.src)}
                         alt={photo.alt}
                         loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-auto block"
                       />
                     </div>
-                    <figcaption className="p-4">
-                      <p className="font-body-md text-body-md text-primary-container font-semibold">
-                        {photo.caption}
-                      </p>
-                      {photo.date && (
-                        <p className="mt-1 font-body-sm text-body-sm text-on-surface-variant">
-                          {photo.date}
-                        </p>
-                      )}
-                    </figcaption>
+                    {(photo.caption || photo.date) && (
+                      <figcaption className="p-4">
+                        {photo.caption && (
+                          <p className="font-body-md text-body-md text-primary-container font-semibold">
+                            {photo.caption}
+                          </p>
+                        )}
+                        {photo.date && (
+                          <p className="mt-1 font-body-sm text-body-sm text-on-surface-variant">
+                            {photo.date}
+                          </p>
+                        )}
+                      </figcaption>
+                    )}
                   </figure>
                 ))}
               </div>
