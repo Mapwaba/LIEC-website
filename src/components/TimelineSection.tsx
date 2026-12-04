@@ -147,7 +147,7 @@ export default function TimelineSection() {
     if (phase1Ref.current) observer.observe(phase1Ref.current);
     if (phase2Ref.current) observer.observe(phase2Ref.current);
 
-    // Subtle Wandergates-inspired scroll-driven counter-parallax between Phase 1 & Phase 2 (desktop only, zero re-renders)
+    // Moderate Wandergates-inspired scroll-linked counter-movement between Phase 1 & Phase 2 (20-30px target, desktop only, zero re-renders)
     let rafId = 0;
     const updateScrollParallax = () => {
       rafId = 0;
@@ -158,14 +158,16 @@ export default function TimelineSection() {
       }
       const rect = sectionRef.current.getBoundingClientRect();
       const vh = window.innerHeight || 900;
-      const progress = Math.max(-1, Math.min(1, (vh * 0.5 - (rect.top + rect.height * 0.5)) / vh));
-      const shift1 = (progress * 10).toFixed(2);
-      const shift2 = (-progress * 10).toFixed(2);
+      const progress = Math.max(-1, Math.min(1, (vh * 0.5 - (rect.top + rect.height * 0.5)) / (vh * 0.85)));
+      const shiftX1 = (progress * 26).toFixed(2);
+      const shiftY1 = (-progress * 8).toFixed(2);
+      const shiftX2 = (-progress * 26).toFixed(2);
+      const shiftY2 = (progress * 8).toFixed(2);
       if (phase1TrackRef.current) {
-        phase1TrackRef.current.style.transform = `translate3d(${shift1}px, 0, 0)`;
+        phase1TrackRef.current.style.transform = `translate3d(${shiftX1}px, ${shiftY1}px, 0)`;
       }
       if (phase2TrackRef.current) {
-        phase2TrackRef.current.style.transform = `translate3d(${shift2}px, 0, 0)`;
+        phase2TrackRef.current.style.transform = `translate3d(${shiftX2}px, ${shiftY2}px, 0)`;
       }
     };
 
@@ -184,12 +186,13 @@ export default function TimelineSection() {
   }, []);
 
   const renderCard = (step: StepItem, idx: number, isVisible: boolean) => {
-    const xOffset = idx % 2 === 0 ? -12 : 12;
-    const delayMs = idx * 95;
+    const xOffset = idx % 2 === 0 ? -22 : 22;
+    const delayMs = idx * 105;
 
     return (
       <div
         key={step.number}
+        data-timeline-card={step.number}
         style={
           reducedMotion
             ? undefined
@@ -197,42 +200,44 @@ export default function TimelineSection() {
                 opacity: isVisible ? 1 : 0,
                 transform: isVisible
                   ? "translate3d(0, 0, 0) scale(1)"
-                  : `translate3d(${xOffset}px, 24px, 0) scale(0.96)`,
+                  : `translate3d(${xOffset}px, 28px, 0) scale(0.95)`,
                 transition:
-                  "opacity 560ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease",
-                transitionDelay: isVisible ? `${delayMs}ms, ${delayMs}ms, 0ms, 0ms` : "0ms",
+                  "opacity 680ms cubic-bezier(0.22, 1, 0.36, 1), transform 680ms cubic-bezier(0.22, 1, 0.36, 1)",
+                transitionDelay: isVisible ? `${delayMs}ms` : "0ms",
               }
         }
-        className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-surface-container-low shadow-sm hover:shadow-[0_18px_36px_-12px_rgba(12,35,64,0.16)] md:hover:-translate-y-1.5 md:hover:scale-[1.018] border border-transparent hover:border-secondary/35 shrink-0 w-[80vw] max-w-[295px] md:w-auto md:max-w-none snap-start"
+        className="shrink-0 w-[80vw] max-w-[295px] md:w-auto md:max-w-none snap-start flex"
       >
-        <div>
-          <div className="flex items-center justify-between mb-3">
-            <span className="font-display-lg text-2xl lg:text-3xl text-secondary/30 group-hover:text-secondary/75 font-black leading-none transition-colors duration-300">
-              {step.number}
-            </span>
-            <div className="h-9 w-9 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-surface group-hover:scale-110 group-hover:-rotate-3 transition-all duration-300">
-              <span className="material-symbols-outlined notranslate text-lg" translate="no">
-                {step.icon}
+        <article className="group relative flex flex-col justify-between w-full p-4 sm:p-5 rounded-2xl bg-surface-container-low shadow-sm hover:shadow-[0_20px_40px_-12px_rgba(12,35,64,0.18)] md:hover:-translate-y-[6px] md:hover:scale-[1.02] border border-transparent hover:border-secondary/45 transition-all duration-300 ease-out">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <span className="font-display-lg text-2xl lg:text-3xl text-secondary/30 group-hover:text-secondary group-hover:translate-x-0.5 font-black leading-none transition-all duration-300">
+                {step.number}
               </span>
+              <div className="h-9 w-9 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-surface group-hover:scale-110 group-hover:-rotate-6 group-hover:-translate-y-0.5 transition-all duration-300">
+                <span className="material-symbols-outlined notranslate text-lg" translate="no">
+                  {step.icon}
+                </span>
+              </div>
             </div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-secondary mb-1">
+              Étape {step.number}
+            </div>
+            <h3 className="font-headline-sm text-sm sm:text-base font-bold text-primary mb-1.5 leading-snug">
+              {step.title}
+            </h3>
+            <p className="font-body-md text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+              {step.description}
+            </p>
           </div>
-          <div className="text-[11px] font-bold uppercase tracking-wider text-secondary mb-1">
-            Étape {step.number}
-          </div>
-          <h3 className="font-headline-sm text-sm sm:text-base font-bold text-primary mb-1.5 leading-snug">
-            {step.title}
-          </h3>
-          <p className="font-body-md text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-            {step.description}
-          </p>
-        </div>
 
-        <div className="mt-3 pt-2.5 border-t border-surface-container-high/60 inline-flex items-center gap-1 font-label-sm text-[11px] text-secondary font-semibold">
-          <span className="material-symbols-outlined notranslate text-xs" translate="no">
-            check_circle
-          </span>
-          <span>{step.badge}</span>
-        </div>
+          <div className="mt-3 pt-2.5 border-t border-surface-container-high/60 inline-flex items-center gap-1 font-label-sm text-[11px] text-secondary font-semibold">
+            <span className="material-symbols-outlined notranslate text-xs" translate="no">
+              check_circle
+            </span>
+            <span>{step.badge}</span>
+          </div>
+        </article>
       </div>
     );
   };
@@ -329,7 +334,7 @@ export default function TimelineSection() {
             </div>
             <div
               ref={phase1TrackRef}
-              className="flex md:grid md:grid-cols-3 xl:grid-cols-5 gap-3.5 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0 will-change-transform"
+              className="flex md:grid md:grid-cols-3 xl:grid-cols-5 gap-3.5 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0 will-change-transform transition-transform duration-150 ease-out"
             >
               {LINE_1_STEPS.map((step, idx) => renderCard(step, idx, phase1Visible))}
             </div>
@@ -350,7 +355,7 @@ export default function TimelineSection() {
             </div>
             <div
               ref={phase2TrackRef}
-              className="flex md:grid md:grid-cols-3 xl:grid-cols-6 gap-3.5 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0 will-change-transform"
+              className="flex md:grid md:grid-cols-3 xl:grid-cols-6 gap-3.5 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0 will-change-transform transition-transform duration-150 ease-out"
             >
               {LINE_2_STEPS.map((step, idx) => renderCard(step, idx, phase2Visible))}
             </div>
