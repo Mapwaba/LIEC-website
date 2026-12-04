@@ -16,7 +16,7 @@ export default function Header() {
     { label: "À propos", href: "/a-propos" },
     { label: "Nos services", href: "/nos-services" },
     { label: "Contact", href: "/contact" },
-    { label: "Galerie LIEC", href: "/#galerie" },
+    { label: "Galerie LIEC", href: "/galerie" },
   ];
 
   const isActive = (href: string) => {

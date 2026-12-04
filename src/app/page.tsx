@@ -6,7 +6,6 @@ import FeaturesSection from "@/components/FeaturesSection";
 import TimelineSection from "@/components/TimelineSection";
 import PrepaSection from "@/components/PrepaSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
-import GallerySection from "@/components/GallerySection";
 import FaqSection from "@/components/FaqSection";
 import CtaBannerSection from "@/components/CtaBannerSection";
 import Footer from "@/components/Footer";
@@ -24,7 +23,6 @@ export default function Home() {
           <TimelineSection />
           <PrepaSection />
           <TestimonialsSection />
-          <GallerySection />
           <FaqSection />
           <CtaBannerSection />
         </div>
