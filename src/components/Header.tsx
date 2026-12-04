@@ -15,8 +15,8 @@ export default function Header() {
     { label: "Étudier en France", href: "/etudier-en-france" },
     { label: "À propos", href: "/a-propos" },
     { label: "Nos services", href: "/nos-services" },
+    { label: "Galerie LIEC", href: "/galerie" },
     { label: "Contact", href: "/contact" },
-    { label: "Galerie LIEC", href: "/#galerie" },
   ];
 
   const isActive = (href: string) => {
