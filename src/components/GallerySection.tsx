@@ -1,14 +1,27 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { GALLERY_PHOTOS, GALLERY_VIDEOS } from "@/lib/galleryMedia";
+import {
+  GALLERY_PHOTOS,
+  GALLERY_VIDEOS,
+  type GalleryPhotoItem,
+  type GalleryVideoItem,
+} from "@/lib/galleryMedia";
 import { getAssetPath } from "@/lib/assets";
 
 function pad2(n: number) {
   return String(n).padStart(2, "0");
 }
 
-export default function GallerySection() {
+interface GallerySectionProps {
+  photos?: GalleryPhotoItem[];
+  videos?: GalleryVideoItem[];
+}
+
+export default function GallerySection({
+  photos = GALLERY_PHOTOS,
+  videos = GALLERY_VIDEOS,
+}: GallerySectionProps = {}) {
   const [activeCategory, setActiveCategory] = useState<"photos" | "videos">("photos");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
@@ -46,13 +59,14 @@ export default function GallerySection() {
     return () => mq.removeEventListener("change", handler);
   }, []);
 
-  // Split 10 photos into 2 balanced cinematic rows (5 + 5), duplicated for seamless infinite loop
-  const row1Photos = GALLERY_PHOTOS.slice(0, 5);
-  const row2Photos = GALLERY_PHOTOS.slice(5, 10);
+  // Split photos into 2 balanced cinematic rows, duplicated for seamless infinite loop
+  const splitIndex = Math.ceil(photos.length / 2);
+  const row1Photos = photos.slice(0, splitIndex);
+  const row2Photos = photos.slice(splitIndex);
 
   // Continuous GPU-accelerated infinite drift + drag inertia (zero React re-renders per frame)
   useEffect(() => {
-    if (activeCategory !== "photos" || GALLERY_PHOTOS.length === 0) return;
+    if (activeCategory !== "photos" || photos.length === 0) return;
 
     let rafId = 0;
     const tick = () => {
@@ -142,13 +156,13 @@ export default function GallerySection() {
 
   const goPrev = useCallback(() => {
     setLightboxIndex((prev) =>
-      prev === null ? null : (prev - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length
+      prev === null ? null : (prev - 1 + photos.length) % photos.length
     );
   }, []);
 
   const goNext = useCallback(() => {
     setLightboxIndex((prev) =>
-      prev === null ? null : (prev + 1) % GALLERY_PHOTOS.length
+      prev === null ? null : (prev + 1) % photos.length
     );
   }, []);
 
@@ -171,18 +185,18 @@ export default function GallerySection() {
     };
   }, [lightboxIndex, closeLightbox, goPrev, goNext]);
 
-  const activePhoto = lightboxIndex !== null ? GALLERY_PHOTOS[lightboxIndex] : null;
-  const activeVideo = activeVideoIndex !== null ? GALLERY_VIDEOS[activeVideoIndex] : null;
+  const activePhoto = lightboxIndex !== null ? photos[lightboxIndex] : null;
+  const activeVideo = activeVideoIndex !== null ? videos[activeVideoIndex] : null;
 
   const goPrevVideo = useCallback(() => {
     setActiveVideoIndex((prev) =>
-      prev === null ? null : (prev - 1 + GALLERY_VIDEOS.length) % GALLERY_VIDEOS.length
+      prev === null ? null : (prev - 1 + videos.length) % videos.length
     );
   }, []);
 
   const goNextVideo = useCallback(() => {
     setActiveVideoIndex((prev) =>
-      prev === null ? null : (prev + 1) % GALLERY_VIDEOS.length
+      prev === null ? null : (prev + 1) % videos.length
     );
   }, []);
 
@@ -253,7 +267,7 @@ export default function GallerySection() {
                   : "text-surface/70 hover:text-surface"
               }`}
             >
-              NOS PHOTOS ({pad2(GALLERY_PHOTOS.length)})
+              NOS PHOTOS ({pad2(photos.length)})
             </button>
             <button
               type="button"
@@ -266,7 +280,7 @@ export default function GallerySection() {
                   : "text-surface/70 hover:text-surface"
               }`}
             >
-              NOS VIDÉOS ({pad2(GALLERY_VIDEOS.length)})
+              NOS VIDÉOS ({pad2(videos.length)})
             </button>
           </div>
         </div>
@@ -326,7 +340,7 @@ export default function GallerySection() {
                       className="w-full h-auto max-h-[300px] sm:max-h-[360px] object-contain mx-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                     />
                     <span className="absolute bottom-3 right-3 px-2.5 py-1 bg-[#060e1c]/80 text-tertiary-fixed text-[11px] font-mono tracking-widest opacity-80 group-hover:opacity-100 transition-opacity">
-                      {pad2(realIdx + 1)} / {pad2(GALLERY_PHOTOS.length)}
+                      {pad2(realIdx + 1)} / {pad2(photos.length)}
                     </span>
                   </button>
                 );
@@ -339,7 +353,7 @@ export default function GallerySection() {
               className="flex items-center gap-5 sm:gap-7 will-change-transform w-max"
             >
               {[...row2Photos, ...row2Photos].map((photo, idx) => {
-                const realIdx = 5 + (idx % row2Photos.length);
+                const realIdx = splitIndex + (idx % row2Photos.length);
                 return (
                   <button
                     key={`r2-${photo.id}-${idx}`}
@@ -356,7 +370,7 @@ export default function GallerySection() {
                       className="w-full h-auto max-h-[300px] sm:max-h-[360px] object-contain mx-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                     />
                     <span className="absolute bottom-3 right-3 px-2.5 py-1 bg-[#060e1c]/80 text-tertiary-fixed text-[11px] font-mono tracking-widest opacity-80 group-hover:opacity-100 transition-opacity">
-                      {pad2(realIdx + 1)} / {pad2(GALLERY_PHOTOS.length)}
+                      {pad2(realIdx + 1)} / {pad2(photos.length)}
                     </span>
                   </button>
                 );
@@ -367,7 +381,7 @@ export default function GallerySection() {
           <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-surface/55">
             <span>Glissez pour explorer la galerie • Cliquez sur une photographie pour l’ouvrir en plein écran</span>
             <span className="font-mono tracking-widest text-tertiary-fixed/80">
-              {pad2(GALLERY_PHOTOS.length)} PHOTOGRAPHIES AUTHENTIQUES
+              {pad2(photos.length)} PHOTOGRAPHIES AUTHENTIQUES
             </span>
           </div>
         </div>
@@ -376,10 +390,10 @@ export default function GallerySection() {
       {/* NOS VIDÉOS — Wandergates-Inspired Cinematic Video Portfolio */}
       {activeCategory === "videos" && (
         <div role="tabpanel" aria-label="Nos vidéos" className="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
-          {GALLERY_VIDEOS.length > 0 ? (
+          {videos.length > 0 ? (
             <>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                {GALLERY_VIDEOS.map((video, idx) => (
+                {videos.map((video, idx) => (
                   <button
                     key={video.id}
                     type="button"
@@ -413,7 +427,7 @@ export default function GallerySection() {
                       </span>
                       {/* Top Index & Duration */}
                       <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#060e1c]/80 text-tertiary-fixed text-[11px] font-mono tracking-widest">
-                        {pad2(idx + 1)} / {pad2(GALLERY_VIDEOS.length)}
+                        {pad2(idx + 1)} / {pad2(videos.length)}
                       </span>
                       {video.duration && (
                         <span className="absolute bottom-3 right-3 px-2.5 py-1 bg-[#060e1c]/85 text-surface/90 text-[11px] font-mono tracking-wider">
@@ -435,7 +449,7 @@ export default function GallerySection() {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-surface/55">
                 <span>Survolez pour prévisualiser • Cliquez sur une vidéo pour l’ouvrir en plein écran</span>
                 <span className="font-mono tracking-widest text-tertiary-fixed/80">
-                  {pad2(GALLERY_VIDEOS.length)} VIDÉOS AUTHENTIQUES
+                  {pad2(videos.length)} VIDÉOS AUTHENTIQUES
                 </span>
               </div>
             </>
@@ -497,7 +511,7 @@ export default function GallerySection() {
               data-testid="lightbox-counter"
               className="font-mono text-xs sm:text-sm tracking-[0.2em] text-tertiary-fixed font-semibold"
             >
-              {pad2(lightboxIndex + 1)} / {pad2(GALLERY_PHOTOS.length)}
+              {pad2(lightboxIndex + 1)} / {pad2(photos.length)}
             </span>
 
             <button
@@ -588,7 +602,7 @@ export default function GallerySection() {
         >
           <div className="flex items-center justify-between w-full max-w-6xl mx-auto">
             <span className="font-mono text-xs sm:text-sm tracking-[0.2em] text-tertiary-fixed font-semibold">
-              {pad2(activeVideoIndex + 1)} / {pad2(GALLERY_VIDEOS.length)} — {activeVideo.title}
+              {pad2(activeVideoIndex + 1)} / {pad2(videos.length)} — {activeVideo.title}
             </span>
             <button
               type="button"
