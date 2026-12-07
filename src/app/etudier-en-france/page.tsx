@@ -1,9 +1,81 @@
+import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import TimelineSection from "@/components/TimelineSection";
 import CtaBannerSection from "@/components/CtaBannerSection";
 import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Étudier en France depuis l'Afrique | LIEC Consulting",
+  description:
+    "Accompagnement structuré pour étudier en France depuis l'Afrique (RDC, Congo-Brazzaville et autres pays africains) : orientation, candidatures, dossier administratif et préparation au départ.",
+  alternates: {
+    canonical: "https://www.liecconsulting.com/etudier-en-france",
+  },
+  openGraph: {
+    title: "Étudier en France depuis l'Afrique | LIEC Consulting",
+    description:
+      "Accompagnement structuré pour étudier en France depuis l'Afrique (RDC, Congo-Brazzaville et autres pays africains) : orientation, candidatures, dossier administratif et préparation au départ.",
+    url: "https://www.liecconsulting.com/etudier-en-france",
+    type: "website",
+    locale: "fr_FR",
+  },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Accueil",
+      item: "https://www.liecconsulting.com/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Étudier en France",
+      item: "https://www.liecconsulting.com/etudier-en-france",
+    },
+  ],
+};
+
+const FAQ_ITEMS = [
+  {
+    q: "Comment étudier en France depuis l'Afrique ?",
+    a: "Un projet d'études en France repose sur une préparation méthodique : définir un projet académique cohérent, sélectionner des établissements adaptés, constituer son dossier de candidature (via Études en France ou en candidature directe selon les établissements), préparer ses justificatifs financiers et son logement, puis déposer sa demande de visa étudiant.",
+  },
+  {
+    q: "Quels documents préparer pour un projet d'études en France ?",
+    a: "Il faut généralement réunir les pièces d'identité et passeport en cours de validité, les relevés de notes et diplômes (Baccalauréat, Diplôme d'État, relevés universitaires), un CV, des lettres de motivation adaptées à chaque formation, les justificatifs de ressources financières et d'hébergement.",
+  },
+  {
+    q: "Comment préparer sa candidature auprès d'un établissement français ?",
+    a: "La candidature doit démontrer la cohérence entre votre parcours antérieur, la formation visée et votre projet professionnel. LIEC vous aide à cibler des filières réalistes, à structurer votre dossier académique et à vous préparer aux entretiens.",
+  },
+  {
+    q: "Quel est le rôle de Campus France ?",
+    a: "Campus France est l'agence publique française chargée de la promotion de l'enseignement supérieur et de la gestion de la procédure Études en France dans de nombreux pays africains. LIEC est un cabinet de conseil indépendant et n'est pas affilié à Campus France ni aux autorités consulaires.",
+  },
+  {
+    q: "Comment préparer son dossier de financement et d'AVI ?",
+    a: "Les autorités consulaires exigent la preuve de ressources financières suffisantes pour vivre et étudier en France. Selon la situation de la famille, cela peut passer par une Attestation de Virement Irrévocable (AVI) ou un garant solvable. LIEC accompagne l'étudiant et ses parents dans la compréhension et l'organisation de ces pièces.",
+  },
+  {
+    q: "Quand commencer à préparer son projet ?",
+    a: "Il est recommandé d'anticiper son projet 8 à 10 mois avant la rentrée universitaire visée afin de respecter les calendriers d'admission, de procédure Études en France et de demande de visa sans précipitation.",
+  },
+  {
+    q: "LIEC peut-il accompagner un étudiant depuis la RDC ou le Congo-Brazzaville ?",
+    a: "Oui. LIEC accompagne particulièrement les étudiants de la République démocratique du Congo (Kinshasa, Lubumbashi, Goma) et de la République du Congo (Brazzaville, Pointe-Noire), ainsi que les étudiants d'autres pays africains grâce à un suivi structuré à distance.",
+  },
+  {
+    q: "LIEC garantit-il l'obtention d'un visa étudiant ?",
+    a: "Non. Aucun cabinet privé ne peut garantir une admission ou la délivrance d'un visa. Les décisions d'admission relèvent exclusivement des établissements français et les décisions de visa relèvent souverainement des autorités consulaires françaises. Le rôle de LIEC est de maximiser la qualité et la rigueur de votre dossier.",
+  },
+];
 
 export default function EtudierEnFrancePage() {
   const institutions = [
@@ -43,6 +115,10 @@ export default function EtudierEnFrancePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <Header />
       <main className="w-full pt-20 bg-surface min-h-screen">
         <div className="flex flex-col w-full">
@@ -62,12 +138,17 @@ export default function EtudierEnFrancePage() {
                   </div>
 
                   <h1 className="font-display-lg text-display-lg text-primary tracking-tight font-extrabold max-w-2xl leading-tight">
-                    Réussir ses <span className="text-secondary">études en France</span> étape par étape.
+                    Votre accompagnement pour <span className="text-secondary">étudier en France</span> depuis l&apos;Afrique
                   </h1>
 
-                  <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
-                    Choisir la bonne filière, maîtriser le calendrier Campus France, préparer son dossier financier (AVI) et sécuriser son logement : LIEC t’éclaire avec rigueur et transparence.
-                  </p>
+                  <div className="space-y-3 font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+                    <p>
+                      Vous êtes étudiant en Afrique et souhaitez poursuivre vos études en France ? LIEC vous accompagne à chaque étape de votre projet académique : orientation, candidatures, préparation du dossier, démarches administratives et préparation au départ.
+                    </p>
+                    <p>
+                      Nous accompagnons particulièrement les étudiants de la République démocratique du Congo et du Congo-Brazzaville, ainsi que ceux d&apos;autres pays africains.
+                    </p>
+                  </div>
 
                   <div className="flex flex-wrap items-center gap-space-md pt-space-xs">
                     <Link
@@ -372,6 +453,116 @@ export default function EtudierEnFrancePage() {
                     </Link>
                   </div>
                 </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 5B : PAYS ACCOMPAGNÉS */}
+          <section className="w-full bg-surface-container-low py-space-xl lg:py-20 border-t border-surface-container">
+            <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin space-y-8">
+              <div className="max-w-3xl space-y-3">
+                <span className="inline-block font-label-md text-label-md uppercase tracking-wider text-secondary font-bold">
+                  Couverture Afrique → France
+                </span>
+                <h2 className="font-headline-xl text-headline-xl text-primary font-bold">
+                  Pays accompagnés
+                </h2>
+                <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                  Basé à Lyon (France) avec une présence opérationnelle à Kinshasa, LIEC est un cabinet indépendant qui accompagne les étudiants africains à chaque étape de leur projet d&apos;études supérieures en France.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="liec-card rounded-2xl bg-surface p-6 border border-surface-container space-y-3">
+                  <span className="inline-block px-3 py-1 rounded-full bg-secondary/10 text-secondary text-xs font-bold uppercase tracking-wider">
+                    Priorité 1
+                  </span>
+                  <h3 className="font-headline-sm text-lg font-bold text-primary">
+                    République démocratique du Congo (RDC)
+                  </h3>
+                  <p className="font-body-md text-sm text-on-surface-variant leading-relaxed">
+                    Accompagnement dédié pour les étudiants de Kinshasa, Lubumbashi, Goma et des autres provinces congolaises : orientation, candidatures, préparation Campus France, justificatifs financiers et préparation au départ.
+                  </p>
+                </div>
+
+                <div className="liec-card rounded-2xl bg-surface p-6 border border-surface-container space-y-3">
+                  <span className="inline-block px-3 py-1 rounded-full bg-secondary/10 text-secondary text-xs font-bold uppercase tracking-wider">
+                    Priorité 2
+                  </span>
+                  <h3 className="font-headline-sm text-lg font-bold text-primary">
+                    République du Congo (Congo-Brazzaville)
+                  </h3>
+                  <p className="font-body-md text-sm text-on-surface-variant leading-relaxed">
+                    Suivi structuré pour les étudiants de Brazzaville et Pointe-Noire souhaitant intégrer un établissement d&apos;enseignement supérieur en France avec un dossier académique et administratif complet.
+                  </p>
+                </div>
+
+                <div className="liec-card rounded-2xl bg-surface p-6 border border-surface-container space-y-3">
+                  <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">
+                    Accompagnement à distance
+                  </span>
+                  <h3 className="font-headline-sm text-lg font-bold text-primary">
+                    Autres pays africains
+                  </h3>
+                  <p className="font-body-md text-sm text-on-surface-variant leading-relaxed">
+                    Accompagnement à distance disponible pour les étudiants du Cameroun, du Gabon, de Côte d&apos;Ivoire, du Sénégal, du Bénin, du Togo, du Burkina Faso, de Guinée, du Mali et d&apos;autres pays africains selon la faisabilité du projet.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Link
+                  href="/nos-services"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-surface text-sm font-bold hover:opacity-90 transition-opacity"
+                >
+                  <span>Découvrir nos services</span>
+                  <span className="material-symbols-outlined notranslate text-base" translate="no">arrow_forward</span>
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-primary/20 bg-surface text-primary text-sm font-bold hover:border-secondary transition-colors"
+                >
+                  <span>Contacter un conseiller</span>
+                </Link>
+                <Link
+                  href="/galerie"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-primary/20 bg-surface text-primary text-sm font-bold hover:border-secondary transition-colors"
+                >
+                  <span>Voir la Galerie LIEC</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 5C : QUESTIONS FRÉQUENTES (FAQ) */}
+          <section className="w-full bg-surface py-space-xl lg:py-20 border-t border-surface-container">
+            <div className="max-w-5xl mx-auto px-margin-mobile lg:px-margin space-y-8">
+              <div className="space-y-2">
+                <span className="inline-block font-label-md text-label-md uppercase tracking-wider text-secondary font-bold">
+                  Questions fréquentes
+                </span>
+                <h2 className="font-headline-xl text-headline-xl text-primary font-bold">
+                  Préparer ses études en France depuis l&apos;Afrique
+                </h2>
+              </div>
+
+              <div className="divide-y divide-surface-container rounded-2xl border border-surface-container bg-surface-container-low/60 overflow-hidden">
+                {FAQ_ITEMS.map((item) => (
+                  <details key={item.q} className="group p-5 sm:p-6">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-headline-sm text-sm sm:text-base font-bold text-primary">
+                      <span>{item.q}</span>
+                      <span
+                        className="material-symbols-outlined notranslate text-secondary transition-transform duration-200 group-open:rotate-180"
+                        translate="no"
+                      >
+                        expand_more
+                      </span>
+                    </summary>
+                    <p className="mt-3 font-body-md text-sm text-on-surface-variant leading-relaxed">
+                      {item.a}
+                    </p>
+                  </details>
+                ))}
               </div>
             </div>
           </section>

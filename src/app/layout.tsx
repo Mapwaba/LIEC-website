@@ -13,9 +13,34 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "LIEC — Lyon International Education Consulting | Études en France",
+  metadataBase: new URL("https://www.liecconsulting.com"),
+  title: {
+    default: "LIEC Consulting — Accompagnement Études en France depuis l'Afrique",
+    template: "%s",
+  },
   description:
-    "Construis ton projet d’études en France avec LIEC. De l’orientation au dossier de candidature, nous t’accompagnons pour avancer avec méthode et confiance.",
+    "Cabinet indépendant d'accompagnement pour les étudiants africains souhaitant poursuivre leurs études supérieures en France : orientation, candidatures, démarches administratives et préparation au départ.",
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    siteName: "LIEC Consulting",
+    url: "https://www.liecconsulting.com",
+    title: "LIEC Consulting — Accompagnement Études en France depuis l'Afrique",
+    description:
+      "Accompagnement structuré pour les étudiants africains (RDC, Congo-Brazzaville et autres pays africains) souhaitant étudier en France.",
+    images: [
+      {
+        url: "/logo_LIEC (1).png",
+        alt: "LIEC — Lyon International Education Consulting",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "LIEC Consulting — Étudier en France depuis l'Afrique",
+    description:
+      "Accompagnement structuré pour les étudiants africains souhaitant préparer leur projet d'études supérieures en France.",
+  },
   icons: {
     icon: getAssetPath("/logo_LIEC (1).png"),
     shortcut: getAssetPath("/logo_LIEC (1).png"),
