@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact | LIEC Consulting — Études en France depuis l'Afrique",
+  title: "Contact | LIEC Consulting - Études en France depuis l'Afrique",
   description:
     "Contactez l'équipe LIEC Consulting (Lyon & Kinshasa) pour toute question relative à votre orientation, candidature ou projet d'études supérieures en France.",
   alternates: {

@@ -9,7 +9,7 @@ const SOCIAL_ITEMS = [
   {
     name: "Instagram",
     label: "LIEC Consulting",
-    ariaLabel: "Instagram — LIEC Consulting (nouvel onglet)",
+    ariaLabel: "Instagram - LIEC Consulting (nouvel onglet)",
     href: "https://www.instagram.com/liecconsulting/",
     icon: (
       <svg
@@ -31,7 +31,7 @@ const SOCIAL_ITEMS = [
   {
     name: "WhatsApp",
     label: "Contact LIEC",
-    ariaLabel: "WhatsApp — Contact LIEC (nouvel onglet)",
+    ariaLabel: "WhatsApp - Contact LIEC (nouvel onglet)",
     href: "https://wa.me/243803615543",
     icon: (
       <svg
@@ -47,7 +47,7 @@ const SOCIAL_ITEMS = [
   {
     name: "TikTok",
     label: "LIEC Consulting",
-    ariaLabel: "TikTok — LIEC Consulting (nouvel onglet)",
+    ariaLabel: "TikTok - LIEC Consulting (nouvel onglet)",
     href: "https://www.tiktok.com/@liecconsulting?lang=en",
     icon: (
       <svg
@@ -74,7 +74,7 @@ export default function SocialLinks({ variant = "dark", className = "" }: Social
           target="_blank"
           rel="noopener noreferrer"
           aria-label={item.ariaLabel}
-          title={`${item.name} — ${item.label}`}
+          title={`${item.name} - ${item.label}`}
           className={
             isDark
               ? "inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-primary/50 hover:bg-secondary text-surface border border-surface/15 hover:border-secondary-fixed/50 transition-all text-xs font-semibold"

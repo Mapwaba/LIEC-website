@@ -382,7 +382,7 @@ export default function EtudierEnFrancePage() {
             </div>
           </section>
 
-          {/* SECTION 5 : DESTINATION ACADÉMIQUE — LYON */}
+          {/* SECTION 5 : DESTINATION ACADÉMIQUE - LYON */}
           <section className="w-full bg-surface-container-low py-space-xl lg:py-24">
             <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
               <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-space-xl">
@@ -390,7 +390,7 @@ export default function EtudierEnFrancePage() {
                   Destination Académique
                 </span>
                 <h2 className="font-headline-xl text-headline-xl text-primary font-bold">
-                  Lyon — Notre Pôle Universitaire de Référence
+                  Lyon - Notre Pôle Universitaire de Référence
                 </h2>
                 <p className="font-body-lg text-on-surface-variant mt-space-xs">
                   Ville d’implantation du siège LIEC, Lyon offre l’environnement idéal pour réussir ses études supérieures et construire son réseau professionnel en France.
@@ -415,7 +415,7 @@ export default function EtudierEnFrancePage() {
                   <div>
                     <div className="inline-flex items-center gap-1.5 text-secondary font-label-sm uppercase font-bold tracking-wider mb-2">
                       <span className="material-symbols-outlined notranslate text-base" translate="no">school</span>
-                      <span>Siège LIEC — Lyon International</span>
+                      <span>Siège LIEC - Lyon International</span>
                     </div>
                     <h3 className="font-headline-lg text-primary font-bold mb-3">
                       Lyon, métropole étudiante d’excellence

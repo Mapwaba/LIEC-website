@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import { getDynamicGalleryMedia } from "@/lib/galleryLoader";
 
 export const metadata: Metadata = {
-  title: "Galerie LIEC — Photos & Vidéos d'étudiants en France | LIEC Consulting",
+  title: "Galerie LIEC - Photos & Vidéos d'étudiants en France | LIEC Consulting",
   description:
     "Découvrez en images et en vidéos les départs, arrivées à Lyon et moments forts des étudiants africains accompagnés par LIEC Consulting.",
   alternates: {

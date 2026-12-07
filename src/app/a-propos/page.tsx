@@ -40,14 +40,14 @@ export default function AProposPage() {
   const teamMembers = [
     {
       name: "Direction & Conseil Académique",
-      role: "Pôle Orientation & Stratégie — Lyon",
+      role: "Pôle Orientation & Stratégie - Lyon",
       bio: "Diplômés de l'enseignement supérieur français, nos conseillers de Lyon veillent à l'adéquation entre les profils des candidats et les attentes réelles des universités et grandes écoles.",
       image: getAssetPath("/img_01.jpeg"),
       badge: "Siège Lyon • France",
     },
     {
       name: "Coordination & Relations Familles",
-      role: "Bureau d'Accompagnement — Kinshasa",
+      role: "Bureau d'Accompagnement - Kinshasa",
       bio: "Basée à Kinshasa, notre équipe assure le diagnostic initial, le suivi documentaire quotidien, la préparation aux entretiens Campus France et l'information transparente des parents.",
       image: getAssetPath("/img_04.png"),
       badge: "Bureau Kinshasa • RDC",
@@ -446,7 +446,7 @@ export default function AProposPage() {
                       </div>
                     </div>
                     <h3 className="font-headline-md text-primary font-bold mb-2">
-                      Bureau de Kinshasa — Préparation &amp; Familles
+                      Bureau de Kinshasa - Préparation &amp; Familles
                     </h3>
                     <p className="font-body-md text-on-surface-variant leading-relaxed mb-3">
                       Point de rencontre privilégié pour les étudiants et leurs parents. Nous y réalisons les bilans d’orientation, la constitution des dossiers académiques, les cours LIEC &amp; France PREPA et les simulations d’entretiens Campus France.
@@ -475,7 +475,7 @@ export default function AProposPage() {
                       </div>
                     </div>
                     <h3 className="font-headline-md text-primary font-bold mb-2">
-                      Siège de Lyon — Veille Universitaire &amp; Installation
+                      Siège de Lyon - Veille Universitaire &amp; Installation
                     </h3>
                     <p className="font-body-md text-on-surface-variant leading-relaxed mb-4">
                       Au cœur du 2e pôle universitaire français, notre équipe lyonnaise assure la veille sur les formations, facilite la recherche de logement étudiant et accompagne les démarches administratives dès l’arrivée sur le territoire français.

@@ -12,7 +12,7 @@ import CtaBannerSection from "@/components/CtaBannerSection";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "LIEC Consulting — Accompagnement Études en France depuis l'Afrique",
+  title: "LIEC Consulting - Accompagnement Études en France depuis l'Afrique",
   description:
     "Cabinet indépendant basé à Lyon accompagnant les étudiants africains (RDC, Congo-Brazzaville et autres pays africains) dans leur projet d'études supérieures en France.",
   alternates: {
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "LIEC — Lyon International Education Consulting",
+  name: "LIEC - Lyon International Education Consulting",
   alternateName: "LIEC Consulting",
   url: "https://www.liecconsulting.com",
   logo: "https://www.liecconsulting.com/logo_LIEC%20(1).png",

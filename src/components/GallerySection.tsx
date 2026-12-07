@@ -286,7 +286,7 @@ export default function GallerySection({
         </div>
       </div>
 
-      {/* NOS PHOTOS — Immersive Spatial Infinite Grid */}
+      {/* NOS PHOTOS - Immersive Spatial Infinite Grid */}
       {activeCategory === "photos" && (
         <div role="tabpanel" aria-label="Nos photos">
           <div
@@ -387,7 +387,7 @@ export default function GallerySection({
         </div>
       )}
 
-      {/* NOS VIDÉOS — Wandergates-Inspired Cinematic Video Portfolio */}
+      {/* NOS VIDÉOS - Wandergates-Inspired Cinematic Video Portfolio */}
       {activeCategory === "videos" && (
         <div role="tabpanel" aria-label="Nos vidéos" className="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
           {videos.length > 0 ? (
@@ -488,7 +488,7 @@ export default function GallerySection({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Visionneuse — ${activePhoto.alt}`}
+          aria-label={`Visionneuse - ${activePhoto.alt}`}
           className="fixed inset-0 z-[100] bg-[#040914]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8"
           onClick={(e) => {
             if (e.target === e.currentTarget) closeLightbox();
@@ -594,7 +594,7 @@ export default function GallerySection({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Lecteur vidéo — ${activeVideo.title}`}
+          aria-label={`Lecteur vidéo - ${activeVideo.title}`}
           className="fixed inset-0 z-[100] bg-[#040914]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8"
           onClick={(e) => {
             if (e.target === e.currentTarget) setActiveVideoIndex(null);
@@ -602,7 +602,7 @@ export default function GallerySection({
         >
           <div className="flex items-center justify-between w-full max-w-6xl mx-auto">
             <span className="font-mono text-xs sm:text-sm tracking-[0.2em] text-tertiary-fixed font-semibold">
-              {pad2(activeVideoIndex + 1)} / {pad2(videos.length)} — {activeVideo.title}
+              {pad2(activeVideoIndex + 1)} / {pad2(videos.length)} - {activeVideo.title}
             </span>
             <button
               type="button"

@@ -15,7 +15,7 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.liecconsulting.com"),
   title: {
-    default: "LIEC Consulting — Accompagnement Études en France depuis l'Afrique",
+    default: "LIEC Consulting - Accompagnement Études en France depuis l'Afrique",
     template: "%s",
   },
   description:
@@ -25,19 +25,19 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     siteName: "LIEC Consulting",
     url: "https://www.liecconsulting.com",
-    title: "LIEC Consulting — Accompagnement Études en France depuis l'Afrique",
+    title: "LIEC Consulting - Accompagnement Études en France depuis l'Afrique",
     description:
       "Accompagnement structuré pour les étudiants africains (RDC, Congo-Brazzaville et autres pays africains) souhaitant étudier en France.",
     images: [
       {
         url: "/logo_LIEC (1).png",
-        alt: "LIEC — Lyon International Education Consulting",
+        alt: "LIEC - Lyon International Education Consulting",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LIEC Consulting — Étudier en France depuis l'Afrique",
+    title: "LIEC Consulting - Étudier en France depuis l'Afrique",
     description:
       "Accompagnement structuré pour les étudiants africains souhaitant préparer leur projet d'études supérieures en France.",
   },

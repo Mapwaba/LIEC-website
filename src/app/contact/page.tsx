@@ -456,7 +456,7 @@ export default function ContactPage() {
                   <div className="p-8 rounded-[36px] bg-primary-container text-surface shadow-[12px_12px_24px_#c6d0e6,-8px_-8px_20px_#ffffff]">
                     <div className="flex items-center gap-2 text-tertiary-fixed font-label-md uppercase font-bold mb-2">
                       <span className="material-symbols-outlined notranslate" translate="no">location_city</span>
-                      <span>Siège France — Lyon</span>
+                      <span>Siège France - Lyon</span>
                     </div>
                     <h3 className="font-headline-sm font-bold mb-2">
                       Pôle Orientation &amp; Accueil Étudiants
@@ -472,7 +472,7 @@ export default function ContactPage() {
                   <div className={`${neuCard} p-8`}>
                     <div className="flex items-center gap-2 text-secondary font-label-md uppercase font-bold mb-2">
                       <span className="material-symbols-outlined notranslate" translate="no" aria-hidden="true">&#xe80b;</span>
-                      <span>Bureau RDC — Kinshasa</span>
+                      <span>Bureau RDC - Kinshasa</span>
                     </div>
                     <h3 className="font-headline-sm text-primary font-bold mb-2">
                       Pôle Dossiers, PREPA &amp; Familles
