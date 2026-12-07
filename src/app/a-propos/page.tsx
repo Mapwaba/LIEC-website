@@ -106,6 +106,13 @@ export default function AProposPage() {
         { label: "+243 821 340 580", tel: "+243821340580" },
       ],
     },
+    {
+      name: "SKOOVEL TrustAVI",
+      category: "Pré-financement",
+      icon: "account_balance_wallet",
+      description:
+        "Partenaire officiel dédié aux solutions de pré-financement et à la sécurisation des garanties financières étudiantes (AVI) pour les étudiants internationaux.",
+    },
   ];
 
   const partnerSchools = [
