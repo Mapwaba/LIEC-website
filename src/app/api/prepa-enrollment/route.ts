@@ -85,9 +85,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const secret = process.env.PUBLIC_INTAKE_SECRET?.trim();
+    const secret = process.env.PUBLICLIEC_INTAKE_SECRET?.trim();
     if (!secret) {
-      console.error('[PREPA ENROLLMENT] PUBLIC_INTAKE_SECRET is not configured.');
+      console.error('[PREPA ENROLLMENT] PUBLICLIEC_INTAKE_SECRET is not configured.');
       return NextResponse.json(
         { error: 'Service d’inscription temporairement indisponible. Veuillez réessayer ultérieurement.' },
         { status: 503 }
