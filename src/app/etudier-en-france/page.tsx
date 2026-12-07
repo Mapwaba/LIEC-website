@@ -343,7 +343,7 @@ export default function EtudierEnFrancePage() {
                         <span>Garantie Financière &amp; AVI</span>
                       </div>
                       <p className="font-body-sm text-on-surface-variant leading-relaxed">
-                        Justification de ressources minimales réglementaires (minimum 615 €/mois exigés par le consulat) via une Attestation de Virement Irrévocable (AVI) ou garant solvable.
+                        Justification de ressources minimales réglementaires (minimum 878 €/mois exigés par le consulat) via une Attestation de Virement Irrévocable (AVI) ou garant solvable.
                       </p>
                     </div>
 
