@@ -39,7 +39,7 @@ export function getDynamicGalleryMedia(): {
       photos.push({
         id: `liec-photo-${String(nextNum).padStart(2, "0")}`,
         src: encoded,
-        alt: `Galerie LIEC — ${path.parse(file).name}`,
+        alt: `Galerie LIEC - ${path.parse(file).name}`,
       });
     }
   }

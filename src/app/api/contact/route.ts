@@ -33,7 +33,7 @@ Date : ${new Date().toLocaleString("fr-FR", { timeZone: "Africa/Kinshasa" })} (h
     const htmlContent = `
 <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff;">
   <div style="text-align: center; padding-bottom: 20px; border-bottom: 2px solid #002452;">
-    <h2 style="color: #002452; margin: 0 0 6px 0;">LIEC — Lyon International Education Consulting</h2>
+    <h2 style="color: #002452; margin: 0 0 6px 0;">LIEC - Lyon International Education Consulting</h2>
     <p style="color: #006a61; margin: 0; font-weight: bold; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">
       Nouvelle demande d'orientation (Contact Étape 01)
     </p>
@@ -92,7 +92,7 @@ Date : ${new Date().toLocaleString("fr-FR", { timeZone: "Africa/Kinshasa" })} (h
     const mailResult = await sendNotificationEmail({
       to: recipientEmail,
       replyTo: email,
-      subject: `[LIEC] Demande de 1er entretien d'orientation — ${fullName}`,
+      subject: `[LIEC] Demande de 1er entretien d'orientation - ${fullName}`,
       html: htmlContent,
       text: textContent,
     });

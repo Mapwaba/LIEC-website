@@ -132,7 +132,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md font-body-sm text-body-sm text-surface-variant">
-          <p>© 2026 LIEC — Lyon International Education Consulting. Tous droits réservés.</p>
+          <p>© 2026 LIEC - Lyon International Education Consulting. Tous droits réservés.</p>
           <div className="flex flex-wrap items-center gap-space-md">
             <Link className="hover:text-surface transition-colors" href="/a-propos">
               Mentions légales

@@ -58,7 +58,7 @@ export default function InternationalAnnouncementSection() {
               {/* Brand signature */}
               <div className="mt-9 pt-6 border-t border-surface/10">
                 <p className="font-label-lg text-xs sm:text-sm uppercase tracking-[0.16em] text-surface font-semibold">
-                  LIEC — Construisons ensemble votre avenir.
+                  LIEC - Construisons ensemble votre avenir.
                 </p>
               </div>
             </div>

@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
 import { getAssetPath } from "@/lib/assets";
 import React from "react";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Nos services d'accompagnement études en France | LIEC Consulting",
+  description:
+    "Orientation académique, candidatures, préparation Campus France, dossier de financement (AVI), logement étudiant et préparation au départ pour les étudiants africains.",
+  alternates: {
+    canonical: "https://www.liecconsulting.com/nos-services",
+  },
+};
 import Header from "@/components/Header";
 import FeaturesSection from "@/components/FeaturesSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
