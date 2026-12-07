@@ -1,6 +1,7 @@
 "use client";
 
 import { getAssetPath } from "@/lib/assets";
+import { PARTNER_SCHOOLS_CATALOGUE } from "@/lib/partnerSchoolsCatalogue";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -542,12 +543,12 @@ export default function DemarrerMonProjetPage() {
                       École Partenaire à Lyon <span className="text-error">*</span>
                     </label>
                     <div className="space-y-2">
-                      {partnerSchools.map((school) => {
+                      {PARTNER_SCHOOLS_CATALOGUE.map((school) => {
                         const active = ecolePartenaire === school.title;
                         return (
                           <label
                             key={school.id}
-                            className={active ? neuRadioSelected : neuRadioDefault}
+                            className={`${active ? neuRadioSelected : neuRadioDefault} !items-start`}
                           >
                             <input
                               type="radio"
@@ -555,15 +556,27 @@ export default function DemarrerMonProjetPage() {
                               value={school.title}
                               checked={active}
                               onChange={(e) => setEcolePartenaire(e.target.value)}
-                              className="h-4 w-4 accent-secondary shrink-0"
+                              className="h-4 w-4 mt-0.5 accent-secondary shrink-0"
                             />
-                            <div className="flex flex-col">
+                            <div className="flex flex-col min-w-0">
                               <span className="text-xs font-extrabold text-[#002452]">
                                 {school.title}
                               </span>
-                              <span className="text-[11px] text-slate-500">
-                                {school.desc}
-                              </span>
+                              <ul className="mt-1 space-y-0.5 pl-2">
+                                {school.programmes
+                                  .filter((p) => p.lyonConfirmed)
+                                  .map((prog) => (
+                                    <li
+                                      key={prog.title}
+                                      className="text-[11px] font-light text-slate-400 leading-snug break-words"
+                                    >
+                                      {prog.title}{" "}
+                                      <span className="text-[10px] text-slate-400/80">
+                                        ({prog.level})
+                                      </span>
+                                    </li>
+                                  ))}
+                              </ul>
                             </div>
                           </label>
                         );
