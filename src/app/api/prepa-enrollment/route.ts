@@ -21,13 +21,19 @@ async function postToWorkspaceWithRetry(
         .update(`${ts}.${rawBody}`)
         .digest('hex');
 
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+        'x-liec-intake-timestamp': ts,
+        'x-liec-intake-signature': signature,
+      };
+      const bypassSecret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET?.trim();
+      if (bypassSecret) {
+        headers['x-vercel-protection-bypass'] = bypassSecret;
+      }
+
       const res = await fetch(`${LIEC_HEAVN_URL}/api/public-intake`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-liec-intake-timestamp': ts,
-          'x-liec-intake-signature': signature,
-        },
+        headers,
         body: rawBody,
       });
       const data = await res.json().catch(() => ({}));
