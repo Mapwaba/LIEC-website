@@ -483,6 +483,13 @@ export default function EtudierEnFrancePage() {
                   <p className="font-body-md text-sm text-on-surface-variant leading-relaxed">
                     Accompagnement dédié pour les étudiants de Kinshasa, Lubumbashi, Goma et des autres provinces congolaises : orientation, candidatures, préparation Campus France, justificatifs financiers et préparation au départ.
                   </p>
+                  <Link
+                    href="/etudier-en-france/rdc"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-secondary hover:opacity-80 pt-1"
+                  >
+                    <span>Voir le guide RDC</span>
+                    <span className="material-symbols-outlined notranslate text-sm" translate="no">arrow_forward</span>
+                  </Link>
                 </div>
 
                 <div className="liec-card rounded-2xl bg-surface p-6 border border-surface-container space-y-3">
@@ -495,6 +502,13 @@ export default function EtudierEnFrancePage() {
                   <p className="font-body-md text-sm text-on-surface-variant leading-relaxed">
                     Suivi structuré pour les étudiants de Brazzaville et Pointe-Noire souhaitant intégrer un établissement d&apos;enseignement supérieur en France avec un dossier académique et administratif complet.
                   </p>
+                  <Link
+                    href="/etudier-en-france/congo-brazzaville"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-secondary hover:opacity-80 pt-1"
+                  >
+                    <span>Voir le guide Congo-Brazzaville</span>
+                    <span className="material-symbols-outlined notranslate text-sm" translate="no">arrow_forward</span>
+                  </Link>
                 </div>
 
                 <div className="liec-card rounded-2xl bg-surface p-6 border border-surface-container space-y-3">

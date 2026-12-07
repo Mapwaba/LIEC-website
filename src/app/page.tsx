@@ -33,9 +33,15 @@ const organizationJsonLd = {
   telephone: "+243803615543",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Lyon",
-    addressCountry: "FR",
+    streetAddress:
+      "Bld du 30 Juin, arrêt Sabena / Réf Centre Elite, C/ Gombe, Bâtiment AIHOM meubles de maison, 6e niveau",
+    addressLocality: "Kinshasa",
+    addressCountry: "CD",
   },
+  sameAs: [
+    "https://www.instagram.com/liecconsulting/",
+    "https://www.tiktok.com/@liecconsulting?lang=en",
+  ],
   areaServed: [
     "République démocratique du Congo",
     "République du Congo",
