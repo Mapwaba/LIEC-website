@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { getVercelOidcToken } from '@vercel/oidc';
 import { NextRequest, NextResponse } from 'next/server';
 import { sendNotificationEmail } from '@/lib/mailer';
 
@@ -26,8 +27,19 @@ async function postToWorkspaceWithRetry(
         'x-liec-intake-timestamp': ts,
         'x-liec-intake-signature': signature,
       };
+      // Preview-to-Preview Vercel Trusted Sources (short-lived OIDC token; HMAC remains mandatory)
+      if (process.env.VERCEL_ENV === 'preview') {
+        try {
+          const oidcToken = await getVercelOidcToken();
+          if (oidcToken) {
+            headers['x-vercel-trusted-oidc-idp-token'] = oidcToken;
+          }
+        } catch {
+          // Safe fallback in local/non-OIDC environments; HMAC remains enforced
+        }
+      }
       const bypassSecret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET?.trim();
-      if (bypassSecret) {
+      if (bypassSecret && !headers['x-vercel-trusted-oidc-idp-token']) {
         headers['x-vercel-protection-bypass'] = bypassSecret;
       }
 
