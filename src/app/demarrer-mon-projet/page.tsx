@@ -26,11 +26,16 @@ export default function DemarrerMonProjetPage() {
   const [activiteActuelle, setActiviteActuelle] = useState("Étudiant / Stagiaire");
   const [derniereAnneeUniv, setDerniereAnneeUniv] = useState("2024");
 
-  // 4. École Partenaire & Budget
-  const [ecolePartenaire, setEcolePartenaire] = useState(
-    "2. MyDigitalSchool Lyon (Web dev, digital & UX/UI)"
-  );
+  // 4. École Partenaire, Programme & Budget
+  const [ecolePartenaire, setEcolePartenaire] = useState("");
+  const [programmeChoisi, setProgrammeChoisi] = useState("");
   const [budgetAnnuel, setBudgetAnnuel] = useState("8 500 € – 10 000 € / an");
+
+  const selectedSchoolObj =
+    PARTNER_SCHOOLS_CATALOGUE.find((s) => s.title === ecolePartenaire) || null;
+  const availableProgrammes = selectedSchoolObj
+    ? selectedSchoolObj.programmes.filter((p) => p.lyonConfirmed)
+    : [];
 
   // Submission States
   const [loading, setLoading] = useState(false);
@@ -40,8 +45,18 @@ export default function DemarrerMonProjetPage() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!ecolePartenaire) {
+      setErrorMsg("Veuillez sélectionner une école partenaire à Lyon.");
+      return;
+    }
+    if (!programmeChoisi) {
+      setErrorMsg("Veuillez sélectionner un programme pour l'école choisie.");
+      return;
+    }
     setLoading(true);
     setErrorMsg(null);
+
+    const combinedProgram = `${ecolePartenaire} — ${programmeChoisi}`.slice(0, 180);
 
     const payload = {
       full_name: nomComplet.trim(),
@@ -61,7 +76,9 @@ export default function DemarrerMonProjetPage() {
       current_activity: activiteActuelle.trim(),
       derniere_annee_univ: derniereAnneeUniv.trim(),
       final_year_university: derniereAnneeUniv.trim(),
-      program: ecolePartenaire,
+      program: combinedProgram,
+      ecole_partenaire: ecolePartenaire,
+      programme_choisi: programmeChoisi,
       budget_annuel: budgetAnnuel,
       budget_range: budgetAnnuel,
       academic_intake: "2027–2028",
@@ -537,50 +554,68 @@ export default function DemarrerMonProjetPage() {
                     </h2>
                   </div>
 
-                  {/* École Partenaire à Lyon */}
-                  <div className="flex flex-col gap-2">
-                    <label className="text-xs font-bold text-primary pl-1">
+                  {/* Field 1 — École Partenaire à Lyon (Required Dropdown) */}
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="school-select" className="text-xs font-bold text-primary pl-1">
                       École Partenaire à Lyon <span className="text-error">*</span>
                     </label>
-                    <div className="space-y-2">
-                      {PARTNER_SCHOOLS_CATALOGUE.map((school) => {
-                        const active = ecolePartenaire === school.title;
-                        return (
-                          <label
-                            key={school.id}
-                            className={`${active ? neuRadioSelected : neuRadioDefault} !items-start`}
-                          >
-                            <input
-                              type="radio"
-                              name="ecolePartenaire"
-                              value={school.title}
-                              checked={active}
-                              onChange={(e) => setEcolePartenaire(e.target.value)}
-                              className="h-4 w-4 mt-0.5 accent-secondary shrink-0"
-                            />
-                            <div className="flex flex-col min-w-0">
-                              <span className="text-xs font-extrabold text-[#002452]">
-                                {school.title}
-                              </span>
-                              <ul className="mt-1 space-y-0.5 pl-2">
-                                {school.programmes
-                                  .filter((p) => p.lyonConfirmed)
-                                  .map((prog) => (
-                                    <li
-                                      key={prog.title}
-                                      className="text-[11px] font-light text-slate-400 leading-snug break-words"
-                                    >
-                                      {prog.title}{" "}
-                                      <span className="text-[10px] text-slate-400/80">
-                                        ({prog.level})
-                                      </span>
-                                    </li>
-                                  ))}
-                              </ul>
-                            </div>
-                          </label>
-                        );
-                      })}
+                    <div className={neuInputWrapper}>
+                      <span className="material-symbols-outlined notranslate text-secondary text-xl" translate="no">
+                        school
+                      </span>
+                      <select
+                        id="school-select"
+                        name="ecolePartenaire"
+                        required
+                        value={ecolePartenaire}
+                        onChange={(e) => {
+                          setEcolePartenaire(e.target.value);
+                          setProgrammeChoisi("");
+                        }}
+                        className="w-full bg-transparent border-none focus:outline-none text-on-surface font-medium text-xs sm:text-sm cursor-pointer"
+                      >
+                        <option value="" disabled>
+                          Select a school
+                        </option>
+                        {PARTNER_SCHOOLS_CATALOGUE.map((school) => (
+                          <option key={school.id} value={school.title}>
+                            {school.title}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Field 2 — Programme (Required Dependent Dropdown) */}
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="programme-select" className="text-xs font-bold text-primary pl-1">
+                      Programme <span className="text-error">*</span>
+                    </label>
+                    <div className={`${neuInputWrapper} ${!selectedSchoolObj ? "opacity-60" : ""}`}>
+                      <span className="material-symbols-outlined notranslate text-secondary text-xl" translate="no">
+                        menu_book
+                      </span>
+                      <select
+                        id="programme-select"
+                        name="programmeChoisi"
+                        required
+                        disabled={!selectedSchoolObj}
+                        value={programmeChoisi}
+                        onChange={(e) => setProgrammeChoisi(e.target.value)}
+                        className="w-full bg-transparent border-none focus:outline-none text-on-surface font-medium text-xs sm:text-sm cursor-pointer disabled:cursor-not-allowed"
+                      >
+                        <option value="" disabled>
+                          Select a programme
+                        </option>
+                        {availableProgrammes.map((prog) => {
+                          const label = `${prog.title} (${prog.level})`;
+                          return (
+                            <option key={prog.title} value={label}>
+                              {label}
+                            </option>
+                          );
+                        })}
+                      </select>
                     </div>
                   </div>
 
