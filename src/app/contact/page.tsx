@@ -190,7 +190,7 @@ export default function ContactPage() {
                           Adresse à Kinshasa
                         </p>
                         <p className="font-body-sm text-primary font-semibold leading-snug mt-0.5">
-                          Bld du 30 Juin, arrêt Sabena/ Réf Centre Elite, C/ Gombe, Bâtiment AIHOM meubles de maison, 6 niveau ; V/ Kinshasa
+                          Bld du 30 Juin, arrêt Sabena/ Réf Centre Elite, C/ Gombe, Bâtiment AIHOM meubles de maison, 4 niveau ; V/ Kinshasa
                         </p>
                       </div>
                     </div>
@@ -482,7 +482,7 @@ export default function ContactPage() {
                     </p>
                     <div className="flex flex-col gap-1.5 text-xs text-primary font-semibold">
                       <div>
-                        📍 Bld du 30 Juin, arrêt Sabena/ Réf Centre Elite, C/ Gombe, Bâtiment AIHOM meubles de maison, 6 niveau ; V/ Kinshasa
+                        📍 Bld du 30 Juin, arrêt Sabena/ Réf Centre Elite, C/ Gombe, Bâtiment AIHOM meubles de maison, 4 niveau ; V/ Kinshasa
                       </div>
                       <div>📞 +243 803 615 543 / +33 7 69 86 09 13</div>
                       <div>✉️ contacts@liecconsulting.com</div>

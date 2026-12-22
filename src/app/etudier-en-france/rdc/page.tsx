@@ -157,7 +157,7 @@ export default function EtudierEnFranceRdcPage() {
                 Sources officielles &amp; transparence
               </h2>
               <p className="font-body-md text-sm text-on-surface-variant leading-relaxed">
-                LIEC Consulting est un cabinet indépendant de conseil en éducation internationale (bureau à Kinshasa : Bld du 30 Juin, arrêt Sabena / Réf Centre Elite, C/ Gombe, Bâtiment AIHOM, 6e niveau). LIEC n&apos;est affilié ni à Campus France, ni aux consulats, ni aux autorités françaises, et ne garantit ni l&apos;admission dans un établissement ni la délivrance d&apos;un visa étudiant.
+                LIEC Consulting est un cabinet indépendant de conseil en éducation internationale (bureau à Kinshasa : Bld du 30 Juin, arrêt Sabena / Réf Centre Elite, C/ Gombe, Bâtiment AIHOM, 4e niveau). LIEC n&apos;est affilié ni à Campus France, ni aux consulats, ni aux autorités françaises, et ne garantit ni l&apos;admission dans un établissement ni la délivrance d&apos;un visa étudiant.
               </p>
               <div className="flex flex-wrap gap-4 text-sm font-bold">
                 <a

@@ -34,7 +34,7 @@ const organizationJsonLd = {
   address: {
     "@type": "PostalAddress",
     streetAddress:
-      "Bld du 30 Juin, arrêt Sabena / Réf Centre Elite, C/ Gombe, Bâtiment AIHOM meubles de maison, 6e niveau",
+      "Bld du 30 Juin, arrêt Sabena / Réf Centre Elite, C/ Gombe, Bâtiment AIHOM meubles de maison, 4e niveau",
     addressLocality: "Kinshasa",
     addressCountry: "CD",
   },

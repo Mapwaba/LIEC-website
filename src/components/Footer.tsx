@@ -30,7 +30,7 @@ export default function Footer() {
               <p>
                 Adresse à Kinshasa :{" "}
                 <span className="text-surface">
-                  Bld du 30 Juin, arrêt Sabena/ Réf Centre Elite, C/ Gombe, Bâtiment AIHOM meubles de maison, 6 niveau ; V/ Kinshasa
+                  Bld du 30 Juin, arrêt Sabena/ Réf Centre Elite, C/ Gombe, Bâtiment AIHOM meubles de maison, 4 niveau ; V/ Kinshasa
                 </span>
               </p>
               <p>
